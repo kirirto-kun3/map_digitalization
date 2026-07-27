@@ -1,0 +1,648 @@
+{
+  "pipeline_version": "accuracy-v4",
+  "run_utc": "2026-07-14T13:10:16.663546+00:00",
+  "elapsed_seconds": 51.169,
+  "input": {
+    "path": "data\\raw\\geokniga\\L-42_Karsakpay_1949_1M.jpg",
+    "sha256": "f70a8d0dc3257cadd38d216261c10a962314e3ad45596e6c9a5d58d38c32562d",
+    "width": 3848,
+    "height": 3761
+  },
+  "config": {
+    "path": "configs\\l42_karsakpay_1949.json",
+    "sha256": "52b29ddaee38bbdff7a7e9bc092e66eeaa0fd99a72ae6b02e574d9b6900812de"
+  },
+  "semantic_model_input": {
+    "path": "01_rectified_semantic.png",
+    "sha256": "3abdf636dd5f2ecaa862c01bf0a588d689699c88e2ed32e0543995192f50a4fe",
+    "encoding": "lossless_png"
+  },
+  "control_points": {
+    "path": "data\\validation\\l42_printed_label_points.json",
+    "sha256": "df1b492b78b691a596497a42cd649fb1ee510553bc1ab3362b39e331bf939ca3"
+  },
+  "ocr_points": {
+    "path": "artifacts\\l42_karsakpay_1949\\ocr_unit_code_candidates.json",
+    "sha256": "ff11f77e74d0f73b75d15763668813ee112350dca23481a24324711aab75d163",
+    "pipeline_version": "multiresolution-accuracy-v4"
+  },
+  "reproducibility": {
+    "deterministic_core_outputs": true,
+    "volatile_metrics_fields": [
+      "run_utc",
+      "elapsed_seconds"
+    ],
+    "note": "Core data outputs are deterministic for identical hashed inputs, parameters, and recorded dependency versions."
+  },
+  "parameters": {
+    "work_size": 3072,
+    "clusters": 30,
+    "majority_kernel": 7,
+    "watershed_radius_px": 6,
+    "watershed_blur_kernel_px": 0,
+    "watershed_preserve_min_area_px": 1000,
+    "frame_margin_px": 24,
+    "min_area_px": 168.0,
+    "simplify_epsilon_px": 1.2,
+    "seed": 42
+  },
+  "qa": {
+    "polygon_count": 627,
+    "retained_pixel_coverage": 0.959264,
+    "retained_pixel_coverage_on_valid_data": 0.989958,
+    "rasterized_vector_agreement_full": 0.954041,
+    "rasterized_vector_agreement_on_valid_data": 0.984568,
+    "rasterized_vector_agreement_on_covered": 0.994556,
+    "pre_repair_contour_coverage_on_valid_data": 0.989981,
+    "pre_repair_contour_agreement_on_covered": 0.994522,
+    "final_geojson_union_sheet_coverage": 0.942963,
+    "final_geojson_union_valid_data_coverage": 0.973146,
+    "final_geojson_overlap_sheet_share": 0.0,
+    "raw_contour_vertices": 392057,
+    "simplified_vertices": 47826,
+    "vertex_reduction": 0.878013,
+    "repaired_geometries": 202,
+    "topology_overlap_clipped_features": 152,
+    "topology_removed_features": 0
+  },
+  "boundary_support": {
+    "metric_kind": "same_scan_self_consistency_proxy_not_ground_truth",
+    "interpretation_warning": "Watershed and Canny both use the same scan; this score is not independent boundary accuracy.",
+    "tolerance_px": 2,
+    "boundary_pixels": 291930,
+    "edge_supported_boundary_share": 0.8731,
+    "shifted_control_share": 0.444783,
+    "support_lift_over_shifted_control": 0.428316
+  },
+  "watershed_refinement": {
+    "radius_px": 6,
+    "blur_kernel_px": 0,
+    "preserve_min_area_px": 1000,
+    "restored_component_seeds": 63,
+    "pre_watershed_boundary_pixels": 593489,
+    "refined_boundary_pixels": 308025,
+    "pixel_agreement_with_pre_watershed": 0.839642
+  },
+  "line_candidates": 450,
+  "line_candidate_detection": {
+    "raw_hough_segments": 8176,
+    "deduplicated_segments": 4638,
+    "exported_segments": 450,
+    "export_limit": 450,
+    "truncated": true
+  },
+  "legend_match_statistics": {
+    "colour_clusters": 30,
+    "legend_samples": 37,
+    "unique_nearest_legend_codes": 22,
+    "clusters_with_margin_below_1_5_lab": 7,
+    "minimum_margin_lab": 0.27,
+    "median_margin_lab": 2.985
+  },
+  "georeferencing_validation": {
+    "method": "four_corner_sheet_bbox_homography",
+    "gcp_count": 0,
+    "independent_checkpoint_count": 0,
+    "rmse_m": null,
+    "status": "unvalidated_approximation"
+  },
+  "semantic_holdout": {
+    "protocol": "The 20 spatially distributed indices are a fixed same-map regression holdout reused across v3/v4; the other 45 points may be used for calibration. This is not an external blind test.",
+    "warning": "Printed-label holdout evaluates colour candidates before manual anchors are applied.",
+    "test_points": 20,
+    "located_points": 20,
+    "top1_accuracy": 0.3,
+    "top2_accuracy": 0.5,
+    "errors": [
+      {
+        "point_index": 10,
+        "expected": "Pg3+N1",
+        "prediction": "Pg1+2",
+        "runner_up": "Pg2+3"
+      },
+      {
+        "point_index": 14,
+        "expected": "Prz2",
+        "prediction": "D3",
+        "runner_up": "Prz2"
+      },
+      {
+        "point_index": 20,
+        "expected": "Pg2+3",
+        "prediction": "Cr2",
+        "runner_up": "N"
+      },
+      {
+        "point_index": 23,
+        "expected": "P1",
+        "prediction": "q",
+        "runner_up": "D2-3"
+      },
+      {
+        "point_index": 24,
+        "expected": "Pg1+2",
+        "prediction": "Pg2+3",
+        "runner_up": "Pg1+2"
+      },
+      {
+        "point_index": 28,
+        "expected": "S1tr",
+        "prediction": "Cr2",
+        "runner_up": "N"
+      },
+      {
+        "point_index": 30,
+        "expected": "Cr2",
+        "prediction": "S1k",
+        "runner_up": "S1"
+      },
+      {
+        "point_index": 35,
+        "expected": "Prz1",
+        "prediction": "Cr2",
+        "runner_up": "N"
+      },
+      {
+        "point_index": 36,
+        "expected": "S1tr",
+        "prediction": "S1k",
+        "runner_up": "S1"
+      },
+      {
+        "point_index": 51,
+        "expected": "S-Q",
+        "prediction": "al-Q2",
+        "runner_up": "al-Q"
+      },
+      {
+        "point_index": 52,
+        "expected": "al-Q",
+        "prediction": "al-Q2",
+        "runner_up": "al-Q"
+      },
+      {
+        "point_index": 55,
+        "expected": "Q",
+        "prediction": "al-Q2",
+        "runner_up": "al-Q"
+      },
+      {
+        "point_index": 63,
+        "expected": "al-Q",
+        "prediction": "al-Q2",
+        "runner_up": "al-Q"
+      },
+      {
+        "point_index": 64,
+        "expected": "Pg2+3",
+        "prediction": "C1t",
+        "runner_up": "Cm-S"
+      }
+    ]
+  },
+  "semantic_style_holdout": {
+    "protocol": "Fixed 45-fit / 20-regression same-map split; regression points are excluded from fitting",
+    "model": "ExtraTrees compact-r21 (0.75) plus RBF-SVM Lab-r11 (0.25) rank ensemble",
+    "training_points": 45,
+    "test_points": 20,
+    "top1_correct": 9,
+    "top1_accuracy": 0.45,
+    "top1_wilson_95": [
+      0.258195,
+      0.657918
+    ],
+    "top3_correct": 17,
+    "top3_accuracy": 0.85,
+    "predictions": [
+      {
+        "point_index": 10,
+        "expected": "Pg3+N1",
+        "top3": [
+          "Pg2+3",
+          "Pg1+2",
+          "Pg3+N1"
+        ],
+        "rank_scores": [
+          0.940476,
+          0.892857,
+          0.880952
+        ]
+      },
+      {
+        "point_index": 14,
+        "expected": "Prz2",
+        "top3": [
+          "P1",
+          "Prz2",
+          "C1t"
+        ],
+        "rank_scores": [
+          0.940476,
+          0.928571,
+          0.761905
+        ]
+      },
+      {
+        "point_index": 15,
+        "expected": "Q",
+        "top3": [
+          "Q",
+          "D1",
+          "S1tr"
+        ],
+        "rank_scores": [
+          0.928571,
+          0.916667,
+          0.845238
+        ]
+      },
+      {
+        "point_index": 16,
+        "expected": "C1t",
+        "top3": [
+          "C1t",
+          "P1",
+          "S1ar+ll"
+        ],
+        "rank_scores": [
+          0.97619,
+          0.880952,
+          0.857143
+        ]
+      },
+      {
+        "point_index": 20,
+        "expected": "Pg2+3",
+        "top3": [
+          "Pg3+N1",
+          "Pg2+3",
+          "N"
+        ],
+        "rank_scores": [
+          0.916667,
+          0.892857,
+          0.857143
+        ]
+      },
+      {
+        "point_index": 23,
+        "expected": "P1",
+        "top3": [
+          "P1",
+          "C1t",
+          "Prz2"
+        ],
+        "rank_scores": [
+          0.964286,
+          0.916667,
+          0.845238
+        ]
+      },
+      {
+        "point_index": 24,
+        "expected": "Pg1+2",
+        "top3": [
+          "Pg1+2",
+          "Pg3+N1",
+          "Cr2"
+        ],
+        "rank_scores": [
+          1.0,
+          0.845238,
+          0.845238
+        ]
+      },
+      {
+        "point_index": 28,
+        "expected": "S1tr",
+        "top3": [
+          "Cr2",
+          "S1tr",
+          "N"
+        ],
+        "rank_scores": [
+          0.928571,
+          0.869048,
+          0.845238
+        ]
+      },
+      {
+        "point_index": 30,
+        "expected": "Cr2",
+        "top3": [
+          "S1ar+ll",
+          "S1",
+          "Cr2"
+        ],
+        "rank_scores": [
+          0.964286,
+          0.904762,
+          0.892857
+        ]
+      },
+      {
+        "point_index": 35,
+        "expected": "Prz1",
+        "top3": [
+          "N",
+          "Cr2",
+          "Pg3+N1"
+        ],
+        "rank_scores": [
+          0.964286,
+          0.928571,
+          0.821429
+        ]
+      },
+      {
+        "point_index": 36,
+        "expected": "S1tr",
+        "top3": [
+          "Cr2",
+          "Pg1+2",
+          "S1ar+ll"
+        ],
+        "rank_scores": [
+          0.916667,
+          0.904762,
+          0.892857
+        ]
+      },
+      {
+        "point_index": 38,
+        "expected": "Pg3+N1",
+        "top3": [
+          "Pg3+N1",
+          "Pg2+3",
+          "Pg1+2"
+        ],
+        "rank_scores": [
+          0.916667,
+          0.904762,
+          0.785714
+        ]
+      },
+      {
+        "point_index": 44,
+        "expected": "C1t",
+        "top3": [
+          "C2-3",
+          "D3",
+          "C1t"
+        ],
+        "rank_scores": [
+          0.97619,
+          0.821429,
+          0.821429
+        ]
+      },
+      {
+        "point_index": 51,
+        "expected": "S-Q",
+        "top3": [
+          "al-Q2",
+          "S-Q",
+          "Q"
+        ],
+        "rank_scores": [
+          1.0,
+          0.916667,
+          0.892857
+        ]
+      },
+      {
+        "point_index": 52,
+        "expected": "al-Q",
+        "top3": [
+          "al-Q",
+          "Q",
+          "al-Q2"
+        ],
+        "rank_scores": [
+          0.952381,
+          0.928571,
+          0.928571
+        ]
+      },
+      {
+        "point_index": 55,
+        "expected": "Q",
+        "top3": [
+          "Q",
+          "al-Q2",
+          "al-Q"
+        ],
+        "rank_scores": [
+          0.928571,
+          0.928571,
+          0.928571
+        ]
+      },
+      {
+        "point_index": 59,
+        "expected": "Cr2",
+        "top3": [
+          "Cr2",
+          "S1tr",
+          "N"
+        ],
+        "rank_scores": [
+          0.916667,
+          0.904762,
+          0.869048
+        ]
+      },
+      {
+        "point_index": 61,
+        "expected": "al-Q2",
+        "top3": [
+          "al-Q2",
+          "al-Q",
+          "S-Q"
+        ],
+        "rank_scores": [
+          1.0,
+          0.952381,
+          0.869048
+        ]
+      },
+      {
+        "point_index": 63,
+        "expected": "al-Q",
+        "top3": [
+          "D1",
+          "al-Q",
+          "Q"
+        ],
+        "rank_scores": [
+          0.964286,
+          0.869048,
+          0.845238
+        ]
+      },
+      {
+        "point_index": 64,
+        "expected": "Pg2+3",
+        "top3": [
+          "S1",
+          "Cr2",
+          "Prz2"
+        ],
+        "rank_scores": [
+          0.964286,
+          0.785714,
+          0.761905
+        ]
+      }
+    ],
+    "status": "review_only_not_auto_confirmed",
+    "warning": "This is a reused same-map sparse-point regression holdout, not cross-sheet, blind, or polygon-complete validation. The model candidates must remain review-required."
+  },
+  "semantic_style_candidates": {
+    "training_anchor_points": 45,
+    "features_with_review_candidates": 627,
+    "candidate_count_per_feature": 3,
+    "status": "automatic_style_model_requires_review",
+    "provenance_warning": "Sparse same-sheet anchors calibrate style proposals only; no style-model label is auto-confirmed."
+  },
+  "hybrid_semantic_holdout": {
+    "protocol": "Fixed reused 20-point same-map regression holdout; one-to-one OCR within 85px, fixed style model otherwise",
+    "test_points": 20,
+    "correct_predictions": 17,
+    "top1_accuracy": 0.85,
+    "top1_wilson_95": [
+      0.639577,
+      0.947632
+    ],
+    "top3_correct_predictions": 19,
+    "top3_accuracy": 0.95,
+    "ocr_predictions": 12,
+    "ocr_correct_predictions": 12,
+    "ocr_precision_on_matched_test_points": 1.0,
+    "fallback_method": "fixed_style_model",
+    "fallback_predictions": 8,
+    "colour_fallback_predictions": 0,
+    "style_model_fallback_predictions": 8,
+    "errors": [
+      {
+        "point_index": 30,
+        "expected": "Cr2",
+        "prediction": "S1ar+ll",
+        "top3": [
+          "S1ar+ll",
+          "S1",
+          "Cr2"
+        ],
+        "source": "fixed_style_model_fallback"
+      },
+      {
+        "point_index": 36,
+        "expected": "S1tr",
+        "prediction": "Cr2",
+        "top3": [
+          "Cr2",
+          "Pg1+2",
+          "S1ar+ll"
+        ],
+        "source": "fixed_style_model_fallback"
+      },
+      {
+        "point_index": 51,
+        "expected": "S-Q",
+        "prediction": "al-Q2",
+        "top3": [
+          "al-Q2",
+          "S-Q",
+          "Q"
+        ],
+        "source": "fixed_style_model_fallback"
+      }
+    ],
+    "warning": "This measures predictions at printed-label points, not polygon-complete semantic accuracy. It is a reused internal same-map regression holdout; unmatched OCR candidates remain unverified."
+  },
+  "semantic_anchors": {
+    "control_points": 65,
+    "assigned_control_points": 65,
+    "features_with_printed_labels": 52,
+    "manual_anchor_features": 44,
+    "conflicting_features": 8,
+    "manual_anchor_associated_polygon_area_share": 0.370953,
+    "provenance_warning": "Manual anchors verify a printed code at one point. The associated whole-polygon area is not independently verified semantic area and its automatic boundary still requires review."
+  },
+  "ocr_validation": {
+    "protocol": "Nearest manually transcribed printed label within 85 px on rectified map",
+    "ocr_candidates": 64,
+    "matched_manual_controls": 38,
+    "matching_policy": "Greedy nearest-distance one-to-one matching",
+    "correct_matched_controls": 38,
+    "precision_on_matched_controls": 1.0,
+    "unique_manual_controls_matched": 38,
+    "manual_control_recall": 0.584615,
+    "exact_matches_checked": 34,
+    "exact_match_precision": 1.0,
+    "development_subset": {
+      "controls": 45,
+      "matched_controls": 26,
+      "correct_matched_controls": 26,
+      "precision_on_matched_controls": 1.0,
+      "control_recall": 0.577778,
+      "exact_matches_checked": 24,
+      "exact_match_precision": 1.0
+    },
+    "predefined_20_point_subset": {
+      "controls": 20,
+      "matched_controls": 12,
+      "correct_matched_controls": 12,
+      "precision_on_matched_controls": 1.0,
+      "control_recall": 0.6,
+      "exact_matches_checked": 10,
+      "exact_match_precision": 1.0
+    },
+    "warning": "Precision applies only to spatially matched candidates; unmatched OCR candidates are unverified. The fixed subset is a reused same-map regression holdout, not an external-map blind test."
+  },
+  "ocr_anchors": {
+    "ocr_points": 64,
+    "assigned_ocr_points": 64,
+    "features_with_ocr_codes": 48,
+    "new_ocr_candidate_features": 18,
+    "conflicting_ocr_features": 7,
+    "agreements_with_manual_features": 18,
+    "disagreements_with_manual_features": 1,
+    "withheld_due_to_manual_anchor_conflict_features": 4,
+    "new_ocr_candidate_sheet_area_share": 0.033232,
+    "provenance_warning": "OCR codes are automatic candidates and are never written as manual anchors."
+  },
+  "semantic_coverage": {
+    "total_polygon_features": 627,
+    "manual_label_anchor_features": 44,
+    "automatic_ocr_candidate_features": 18,
+    "manual_anchor_conflict_features": 8,
+    "ocr_only_conflict_features": 2,
+    "ocr_conflicts_on_manual_anchor_features": 4,
+    "ocr_evidence_on_manual_conflict_features": 5,
+    "colour_only_review_features": 555,
+    "manual_anchor_associated_polygon_area_share": 0.370953,
+    "automatic_ocr_candidate_sheet_area_share": 0.033232,
+    "combined_manual_or_ocr_sheet_area_share": 0.404185,
+    "interpretation_warning": "Coverage is the area of automatic polygons associated with local label anchors, not independently verified semantic accuracy or boundary accuracy.",
+    "acceptance_policy": "Manual anchors, OCR candidates, conflicts and colour-only proposals remain separate."
+  },
+  "limitations": [
+    "No polygon-complete expert ground truth exists; 65 printed-label points validate only local semantics.",
+    "A manual label anchor verifies a local printed code, not the whole automatic polygon boundary or its full area.",
+    "Boundary support is a same-scan self-consistency proxy because segmentation and edge detection inspect the same raster; it is not expert boundary accuracy.",
+    "Colour-only holdout accuracy is low, so colour labels remain review candidates.",
+    "The semantic style model is calibrated and tested on sparse points from one sheet, not independent sheets.",
+    "OCR precision is measured only on spatially matched controls; unmatched candidates remain unverified.",
+    "EPSG:4326 placement is derived from sheet corners and ignores the original projection's internal distortion.",
+    "Red-line candidates need manual review and may contain coloured polygon edges or hatching."
+  ],
+  "environment": {
+    "python": "3.13.11",
+    "opencv": "4.10.0",
+    "numpy": "2.4.4",
+    "shapely": "2.1.2",
+    "scikit_learn": "1.8.0",
+    "platform": "Windows-11-10.0.26200-SP0"
+  }
+}

@@ -1,0 +1,953 @@
+{
+  "legend_samples": [
+    {
+      "y_px": 359,
+      "code": "Kz",
+      "description_ru": "Кайнозойские отложения, нерасчлененные",
+      "bgr": [
+        136,
+        202,
+        239
+      ],
+      "hex": "#efca88"
+    },
+    {
+      "y_px": 426,
+      "code": "Q",
+      "description_ru": "Четвертичные отложения, нерасчлененные",
+      "bgr": [
+        169,
+        205,
+        234
+      ],
+      "hex": "#eacda9"
+    },
+    {
+      "y_px": 493,
+      "code": "al-Q2",
+      "description_ru": "Современные четвертичные аллювиальные отложения",
+      "bgr": [
+        173,
+        200,
+        223
+      ],
+      "hex": "#dfc8ad"
+    },
+    {
+      "y_px": 558,
+      "code": "al-Q",
+      "description_ru": "Древние четвертичные аллювиальные отложения",
+      "bgr": [
+        167,
+        201,
+        226
+      ],
+      "hex": "#e2c9a7"
+    },
+    {
+      "y_px": 626,
+      "code": "S-Q",
+      "description_ru": "Эоловые пески",
+      "bgr": [
+        167,
+        201,
+        232
+      ],
+      "hex": "#e8c9a7"
+    },
+    {
+      "y_px": 692,
+      "code": "N",
+      "description_ru": "Неогеновые отложения",
+      "bgr": [
+        135,
+        204,
+        236
+      ],
+      "hex": "#eccc87"
+    },
+    {
+      "y_px": 758,
+      "code": "Pg3+N1",
+      "description_ru": "Олигоценовые и миоценовые отложения",
+      "bgr": [
+        56,
+        187,
+        233
+      ],
+      "hex": "#e9bb38"
+    },
+    {
+      "y_px": 824,
+      "code": "Pg2+3",
+      "description_ru": "Эоценовые и олигоценовые отложения",
+      "bgr": [
+        67,
+        183,
+        233
+      ],
+      "hex": "#e9b743"
+    },
+    {
+      "y_px": 894,
+      "code": "Pg1+2",
+      "description_ru": "Палеоценовые и эоценовые отложения",
+      "bgr": [
+        59,
+        181,
+        232
+      ],
+      "hex": "#e8b53b"
+    },
+    {
+      "y_px": 957,
+      "code": "Cr2",
+      "description_ru": "Верхний мел",
+      "bgr": [
+        108,
+        203,
+        213
+      ],
+      "hex": "#d5cb6c"
+    },
+    {
+      "y_px": 1023,
+      "code": "J1",
+      "description_ru": "Нижняя юра",
+      "bgr": [
+        124,
+        75,
+        43
+      ],
+      "hex": "#2b4b7c"
+    },
+    {
+      "y_px": 1089,
+      "code": "granite_variscan_late",
+      "description_ru": "Поздневарисские интрузии гранитов",
+      "bgr": [
+        50,
+        45,
+        223
+      ],
+      "hex": "#df2d32"
+    },
+    {
+      "y_px": 1156,
+      "code": "P1",
+      "description_ru": "Нижняя пермь",
+      "bgr": [
+        27,
+        89,
+        209
+      ],
+      "hex": "#d1591b"
+    },
+    {
+      "y_px": 1220,
+      "code": "granite_variscan_middle",
+      "description_ru": "Средневарисские интрузии гранитов",
+      "bgr": [
+        53,
+        46,
+        223
+      ],
+      "hex": "#df2e35"
+    },
+    {
+      "y_px": 1288,
+      "code": "C2-3",
+      "description_ru": "Средний и верхний карбон",
+      "bgr": [
+        148,
+        175,
+        204
+      ],
+      "hex": "#ccaf94"
+    },
+    {
+      "y_px": 1352,
+      "code": "C1v",
+      "description_ru": "Нижний карбон, визейский ярус",
+      "bgr": [
+        132,
+        155,
+        181
+      ],
+      "hex": "#b59b84"
+    },
+    {
+      "y_px": 1419,
+      "code": "C1t",
+      "description_ru": "Нижний карбон, турнейский ярус",
+      "bgr": [
+        115,
+        136,
+        166
+      ],
+      "hex": "#a68873"
+    },
+    {
+      "y_px": 1484,
+      "code": "D3",
+      "description_ru": "Верхний девон",
+      "bgr": [
+        137,
+        168,
+        214
+      ],
+      "hex": "#d6a889"
+    },
+    {
+      "y_px": 1550,
+      "code": "D3fm",
+      "description_ru": "Верхний девон, фаменский ярус",
+      "bgr": [
+        87,
+        120,
+        190
+      ],
+      "hex": "#be7857"
+    },
+    {
+      "y_px": 1616,
+      "code": "D2-3",
+      "description_ru": "Средний и верхний девон",
+      "bgr": [
+        87,
+        118,
+        195
+      ],
+      "hex": "#c37657"
+    },
+    {
+      "y_px": 1681,
+      "code": "D1",
+      "description_ru": "Нижний девон",
+      "bgr": [
+        71,
+        100,
+        188
+      ],
+      "hex": "#bc6447"
+    },
+    {
+      "y_px": 1746,
+      "code": "intrusion_caledonian_late",
+      "description_ru": "Позднекаледонские интрузии",
+      "bgr": [
+        44,
+        41,
+        222
+      ],
+      "hex": "#de292c"
+    },
+    {
+      "y_px": 1812,
+      "code": "S3",
+      "description_ru": "Верхний силур",
+      "bgr": [
+        109,
+        174,
+        197
+      ],
+      "hex": "#c5ae6d"
+    },
+    {
+      "y_px": 1877,
+      "code": "S2",
+      "description_ru": "Средний силур",
+      "bgr": [
+        143,
+        192,
+        210
+      ],
+      "hex": "#d2c08f"
+    },
+    {
+      "y_px": 1942,
+      "code": "S1",
+      "description_ru": "Нижний силур",
+      "bgr": [
+        97,
+        172,
+        188
+      ],
+      "hex": "#bcac61"
+    },
+    {
+      "y_px": 2006,
+      "code": "S1k",
+      "description_ru": "Нижний силур, карадокский ярус",
+      "bgr": [
+        99,
+        169,
+        181
+      ],
+      "hex": "#b5a963"
+    },
+    {
+      "y_px": 2074,
+      "code": "S1ar+ll",
+      "description_ru": "Нижний силур, аренигский и лландайльский ярусы",
+      "bgr": [
+        93,
+        161,
+        170
+      ],
+      "hex": "#aaa15d"
+    },
+    {
+      "y_px": 2140,
+      "code": "S1tr",
+      "description_ru": "Нижний силур, тремадокский ярус",
+      "bgr": [
+        83,
+        156,
+        162
+      ],
+      "hex": "#a29c53"
+    },
+    {
+      "y_px": 2206,
+      "code": "intrusion_basic_caledonian",
+      "description_ru": "Каледонские основные интрузии",
+      "bgr": [
+        105,
+        96,
+        59
+      ],
+      "hex": "#3b6069"
+    },
+    {
+      "y_px": 2272,
+      "code": "intrusion_ultrabasic_caledonian",
+      "description_ru": "Каледонские ультраосновные интрузии",
+      "bgr": [
+        103,
+        70,
+        80
+      ],
+      "hex": "#504667"
+    },
+    {
+      "y_px": 2336,
+      "code": "Cm-S",
+      "description_ru": "Кембрийские и нижнесилурийские отложения",
+      "bgr": [
+        99,
+        116,
+        176
+      ],
+      "hex": "#b07463"
+    },
+    {
+      "y_px": 2402,
+      "code": "Cm",
+      "description_ru": "Кембрийская система",
+      "bgr": [
+        105,
+        61,
+        182
+      ],
+      "hex": "#b63d69"
+    },
+    {
+      "y_px": 2468,
+      "code": "granite_precambrian",
+      "description_ru": "Докембрийские интрузии гранитов",
+      "bgr": [
+        37,
+        28,
+        201
+      ],
+      "hex": "#c91c25"
+    },
+    {
+      "y_px": 2535,
+      "code": "Prz2",
+      "description_ru": "Верхнепротерозойские образования",
+      "bgr": [
+        115,
+        138,
+        219
+      ],
+      "hex": "#db8a73"
+    },
+    {
+      "y_px": 2600,
+      "code": "Prz1",
+      "description_ru": "Нижнепротерозойские образования",
+      "bgr": [
+        85,
+        91,
+        219
+      ],
+      "hex": "#db5b55"
+    },
+    {
+      "y_px": 2665,
+      "code": "Ar",
+      "description_ru": "Архейские образования",
+      "bgr": [
+        97,
+        89,
+        184
+      ],
+      "hex": "#b85961"
+    },
+    {
+      "y_px": 2730,
+      "code": "q",
+      "description_ru": "Вторичные кварциты",
+      "bgr": [
+        73,
+        127,
+        213
+      ],
+      "hex": "#d57f49"
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "class_hex": "#e09f95",
+      "pixels": 99995,
+      "share_of_valid_data": 0.010935,
+      "polygons": 18,
+      "raster_precision_vs_colour_cluster": 0.986959,
+      "raster_recall_vs_colour_cluster": 0.986169,
+      "raster_iou_vs_colour_cluster": 0.973484,
+      "nearest_legend_code_candidate": "D3",
+      "nearest_legend_description_ru": "Верхний девон",
+      "runner_up_legend_code_candidate": "Prz2",
+      "runner_up_legend_description_ru": "Верхнепротерозойские образования",
+      "legend_colour_distance_lab": 13.16,
+      "runner_up_colour_distance_lab": 18.46,
+      "legend_colour_margin_lab": 5.3,
+      "legend_colour_confidence_heuristic": 0.368
+    },
+    {
+      "class_id": 1,
+      "class_hex": "#9c4838",
+      "pixels": 112029,
+      "share_of_valid_data": 0.012251,
+      "polygons": 12,
+      "raster_precision_vs_colour_cluster": 0.99039,
+      "raster_recall_vs_colour_cluster": 0.970481,
+      "raster_iou_vs_colour_cluster": 0.961427,
+      "nearest_legend_code_candidate": "Ar",
+      "nearest_legend_description_ru": "Архейские образования",
+      "runner_up_legend_code_candidate": "D1",
+      "runner_up_legend_description_ru": "Нижний девон",
+      "legend_colour_distance_lab": 24.81,
+      "runner_up_colour_distance_lab": 27.68,
+      "legend_colour_margin_lab": 2.87,
+      "legend_colour_confidence_heuristic": 0.166
+    },
+    {
+      "class_id": 2,
+      "class_hex": "#ae5a40",
+      "pixels": 229002,
+      "share_of_valid_data": 0.025042,
+      "polygons": 28,
+      "raster_precision_vs_colour_cluster": 0.991308,
+      "raster_recall_vs_colour_cluster": 0.977101,
+      "raster_iou_vs_colour_cluster": 0.9688,
+      "nearest_legend_code_candidate": "D1",
+      "nearest_legend_description_ru": "Нижний девон",
+      "runner_up_legend_code_candidate": "Ar",
+      "runner_up_legend_description_ru": "Архейские образования",
+      "legend_colour_distance_lab": 10.17,
+      "runner_up_colour_distance_lab": 18.12,
+      "legend_colour_margin_lab": 7.95,
+      "legend_colour_confidence_heuristic": 0.513
+    },
+    {
+      "class_id": 3,
+      "class_hex": "#b37554",
+      "pixels": 71306,
+      "share_of_valid_data": 0.007798,
+      "polygons": 18,
+      "raster_precision_vs_colour_cluster": 0.988397,
+      "raster_recall_vs_colour_cluster": 0.933021,
+      "raster_iou_vs_colour_cluster": 0.922913,
+      "nearest_legend_code_candidate": "D3fm",
+      "nearest_legend_description_ru": "Верхний девон, фаменский ярус",
+      "runner_up_legend_code_candidate": "D2-3",
+      "runner_up_legend_description_ru": "Средний и верхний девон",
+      "legend_colour_distance_lab": 6.13,
+      "runner_up_colour_distance_lab": 7.91,
+      "legend_colour_margin_lab": 1.78,
+      "legend_colour_confidence_heuristic": 0.178
+    },
+    {
+      "class_id": 4,
+      "class_hex": "#867062",
+      "pixels": 56212,
+      "share_of_valid_data": 0.006147,
+      "polygons": 21,
+      "raster_precision_vs_colour_cluster": 0.978121,
+      "raster_recall_vs_colour_cluster": 0.927329,
+      "raster_iou_vs_colour_cluster": 0.908484,
+      "nearest_legend_code_candidate": "Cm-S",
+      "nearest_legend_description_ru": "Кембрийские и нижнесилурийские отложения",
+      "runner_up_legend_code_candidate": "C1t",
+      "runner_up_legend_description_ru": "Нижний карбон, турнейский ярус",
+      "legend_colour_distance_lab": 22.01,
+      "runner_up_colour_distance_lab": 24.74,
+      "legend_colour_margin_lab": 2.73,
+      "legend_colour_confidence_heuristic": 0.173
+    },
+    {
+      "class_id": 5,
+      "class_hex": "#c26f32",
+      "pixels": 207813,
+      "share_of_valid_data": 0.022725,
+      "polygons": 11,
+      "raster_precision_vs_colour_cluster": 0.99388,
+      "raster_recall_vs_colour_cluster": 0.989255,
+      "raster_iou_vs_colour_cluster": 0.983265,
+      "nearest_legend_code_candidate": "q",
+      "nearest_legend_description_ru": "Вторичные кварциты",
+      "runner_up_legend_code_candidate": "D2-3",
+      "runner_up_legend_description_ru": "Средний и верхний девон",
+      "legend_colour_distance_lab": 15.61,
+      "runner_up_colour_distance_lab": 17.67,
+      "legend_colour_margin_lab": 2.06,
+      "legend_colour_confidence_heuristic": 0.163
+    },
+    {
+      "class_id": 6,
+      "class_hex": "#beb0a4",
+      "pixels": 209293,
+      "share_of_valid_data": 0.022887,
+      "polygons": 25,
+      "raster_precision_vs_colour_cluster": 0.991381,
+      "raster_recall_vs_colour_cluster": 0.973864,
+      "raster_iou_vs_colour_cluster": 0.965688,
+      "nearest_legend_code_candidate": "C2-3",
+      "nearest_legend_description_ru": "Средний и верхний карбон",
+      "runner_up_legend_code_candidate": "D3",
+      "runner_up_legend_description_ru": "Верхний девон",
+      "legend_colour_distance_lab": 9.89,
+      "runner_up_colour_distance_lab": 17.3,
+      "legend_colour_margin_lab": 7.42,
+      "legend_colour_confidence_heuristic": 0.496
+    },
+    {
+      "class_id": 7,
+      "class_hex": "#ba9c7f",
+      "pixels": 85273,
+      "share_of_valid_data": 0.009325,
+      "polygons": 14,
+      "raster_precision_vs_colour_cluster": 0.988723,
+      "raster_recall_vs_colour_cluster": 0.945927,
+      "raster_iou_vs_colour_cluster": 0.93583,
+      "nearest_legend_code_candidate": "C1v",
+      "nearest_legend_description_ru": "Нижний карбон, визейский ярус",
+      "runner_up_legend_code_candidate": "D3",
+      "runner_up_legend_description_ru": "Верхний девон",
+      "legend_colour_distance_lab": 4.05,
+      "runner_up_colour_distance_lab": 17.22,
+      "legend_colour_margin_lab": 13.17,
+      "legend_colour_confidence_heuristic": 0.748
+    },
+    {
+      "class_id": 8,
+      "class_hex": "#a0866d",
+      "pixels": 238185,
+      "share_of_valid_data": 0.026047,
+      "polygons": 42,
+      "raster_precision_vs_colour_cluster": 0.98809,
+      "raster_recall_vs_colour_cluster": 0.970787,
+      "raster_iou_vs_colour_cluster": 0.95956,
+      "nearest_legend_code_candidate": "C1t",
+      "nearest_legend_description_ru": "Нижний карбон, турнейский ярус",
+      "runner_up_legend_code_candidate": "Cm-S",
+      "runner_up_legend_description_ru": "Кембрийские и нижнесилурийские отложения",
+      "legend_colour_distance_lab": 2.84,
+      "runner_up_colour_distance_lab": 17.49,
+      "legend_colour_margin_lab": 14.65,
+      "legend_colour_confidence_heuristic": 0.796
+    },
+    {
+      "class_id": 9,
+      "class_hex": "#d1b48e",
+      "pixels": 208246,
+      "share_of_valid_data": 0.022773,
+      "polygons": 33,
+      "raster_precision_vs_colour_cluster": 0.988267,
+      "raster_recall_vs_colour_cluster": 0.967534,
+      "raster_iou_vs_colour_cluster": 0.956546,
+      "nearest_legend_code_candidate": "C2-3",
+      "nearest_legend_description_ru": "Средний и верхний карбон",
+      "runner_up_legend_code_candidate": "S2",
+      "runner_up_legend_description_ru": "Средний силур",
+      "legend_colour_distance_lab": 7.08,
+      "runner_up_colour_distance_lab": 10.18,
+      "legend_colour_margin_lab": 3.1,
+      "legend_colour_confidence_heuristic": 0.28
+    },
+    {
+      "class_id": 10,
+      "class_hex": "#d9c5aa",
+      "pixels": 829550,
+      "share_of_valid_data": 0.090715,
+      "polygons": 31,
+      "raster_precision_vs_colour_cluster": 0.996014,
+      "raster_recall_vs_colour_cluster": 0.991208,
+      "raster_iou_vs_colour_cluster": 0.987292,
+      "nearest_legend_code_candidate": "al-Q2",
+      "nearest_legend_description_ru": "Современные четвертичные аллювиальные отложения",
+      "runner_up_legend_code_candidate": "al-Q",
+      "runner_up_legend_description_ru": "Древние четвертичные аллювиальные отложения",
+      "legend_colour_distance_lab": 3.12,
+      "runner_up_colour_distance_lab": 5.61,
+      "legend_colour_margin_lab": 2.49,
+      "legend_colour_confidence_heuristic": 0.253
+    },
+    {
+      "class_id": 11,
+      "class_hex": "#e5d1b6",
+      "pixels": 431022,
+      "share_of_valid_data": 0.047134,
+      "polygons": 13,
+      "raster_precision_vs_colour_cluster": 0.993856,
+      "raster_recall_vs_colour_cluster": 0.989662,
+      "raster_iou_vs_colour_cluster": 0.983644,
+      "nearest_legend_code_candidate": "Q",
+      "nearest_legend_description_ru": "Четвертичные отложения, нерасчлененные",
+      "runner_up_legend_code_candidate": "al-Q2",
+      "runner_up_legend_description_ru": "Современные четвертичные аллювиальные отложения",
+      "legend_colour_distance_lab": 6.59,
+      "runner_up_colour_distance_lab": 7.31,
+      "legend_colour_margin_lab": 0.73,
+      "legend_colour_confidence_heuristic": 0.077
+    },
+    {
+      "class_id": 12,
+      "class_hex": "#deb33d",
+      "pixels": 655160,
+      "share_of_valid_data": 0.071645,
+      "polygons": 28,
+      "raster_precision_vs_colour_cluster": 0.994767,
+      "raster_recall_vs_colour_cluster": 0.993818,
+      "raster_iou_vs_colour_cluster": 0.98865,
+      "nearest_legend_code_candidate": "Pg1+2",
+      "nearest_legend_description_ru": "Палеоценовые и эоценовые отложения",
+      "runner_up_legend_code_candidate": "Pg2+3",
+      "runner_up_legend_description_ru": "Эоценовые и олигоценовые отложения",
+      "legend_colour_distance_lab": 4.83,
+      "runner_up_colour_distance_lab": 5.98,
+      "legend_colour_margin_lab": 1.15,
+      "legend_colour_confidence_heuristic": 0.122
+    },
+    {
+      "class_id": 13,
+      "class_hex": "#ddb956",
+      "pixels": 691805,
+      "share_of_valid_data": 0.075652,
+      "polygons": 35,
+      "raster_precision_vs_colour_cluster": 0.993998,
+      "raster_recall_vs_colour_cluster": 0.984551,
+      "raster_iou_vs_colour_cluster": 0.978732,
+      "nearest_legend_code_candidate": "Pg2+3",
+      "nearest_legend_description_ru": "Эоценовые и олигоценовые отложения",
+      "runner_up_legend_code_candidate": "Pg1+2",
+      "runner_up_legend_description_ru": "Палеоценовые и эоценовые отложения",
+      "legend_colour_distance_lab": 9.24,
+      "runner_up_colour_distance_lab": 11.8,
+      "legend_colour_margin_lab": 2.56,
+      "legend_colour_confidence_heuristic": 0.227
+    },
+    {
+      "class_id": 14,
+      "class_hex": "#ddc367",
+      "pixels": 585688,
+      "share_of_valid_data": 0.064048,
+      "polygons": 39,
+      "raster_precision_vs_colour_cluster": 0.9928,
+      "raster_recall_vs_colour_cluster": 0.98764,
+      "raster_iou_vs_colour_cluster": 0.980616,
+      "nearest_legend_code_candidate": "Cr2",
+      "nearest_legend_description_ru": "Верхний мел",
+      "runner_up_legend_code_candidate": "N",
+      "runner_up_legend_description_ru": "Неогеновые отложения",
+      "legend_colour_distance_lab": 8.65,
+      "runner_up_colour_distance_lab": 14.87,
+      "legend_colour_margin_lab": 6.22,
+      "legend_colour_confidence_heuristic": 0.455
+    },
+    {
+      "class_id": 15,
+      "class_hex": "#ac9651",
+      "pixels": 71067,
+      "share_of_valid_data": 0.007771,
+      "polygons": 19,
+      "raster_precision_vs_colour_cluster": 0.987338,
+      "raster_recall_vs_colour_cluster": 0.908523,
+      "raster_iou_vs_colour_cluster": 0.89806,
+      "nearest_legend_code_candidate": "S1tr",
+      "nearest_legend_description_ru": "Нижний силур, тремадокский ярус",
+      "runner_up_legend_code_candidate": "S1ar+ll",
+      "runner_up_legend_description_ru": "Нижний силур, аренигский и лландайльский ярусы",
+      "legend_colour_distance_lab": 7.53,
+      "runner_up_colour_distance_lab": 8.7,
+      "legend_colour_margin_lab": 1.17,
+      "legend_colour_confidence_heuristic": 0.117
+    },
+    {
+      "class_id": 16,
+      "class_hex": "#dbc37b",
+      "pixels": 241974,
+      "share_of_valid_data": 0.026461,
+      "polygons": 36,
+      "raster_precision_vs_colour_cluster": 0.989974,
+      "raster_recall_vs_colour_cluster": 0.978535,
+      "raster_iou_vs_colour_cluster": 0.968933,
+      "nearest_legend_code_candidate": "N",
+      "nearest_legend_description_ru": "Неогеновые отложения",
+      "runner_up_legend_code_candidate": "Kz",
+      "runner_up_legend_description_ru": "Кайнозойские отложения, нерасчлененные",
+      "legend_colour_distance_lab": 10.45,
+      "runner_up_colour_distance_lab": 10.73,
+      "legend_colour_margin_lab": 0.27,
+      "legend_colour_confidence_heuristic": 0.027
+    },
+    {
+      "class_id": 17,
+      "class_hex": "#e2c551",
+      "pixels": 740828,
+      "share_of_valid_data": 0.081013,
+      "polygons": 30,
+      "raster_precision_vs_colour_cluster": 0.996144,
+      "raster_recall_vs_colour_cluster": 0.996354,
+      "raster_iou_vs_colour_cluster": 0.992526,
+      "nearest_legend_code_candidate": "Pg3+N1",
+      "nearest_legend_description_ru": "Олигоценовые и миоценовые отложения",
+      "runner_up_legend_code_candidate": "Pg2+3",
+      "runner_up_legend_description_ru": "Эоценовые и олигоценовые отложения",
+      "legend_colour_distance_lab": 10.81,
+      "runner_up_colour_distance_lab": 11.85,
+      "legend_colour_margin_lab": 1.04,
+      "legend_colour_confidence_heuristic": 0.098
+    },
+    {
+      "class_id": 18,
+      "class_hex": "#b6ab65",
+      "pixels": 400030,
+      "share_of_valid_data": 0.043745,
+      "polygons": 11,
+      "raster_precision_vs_colour_cluster": 0.994271,
+      "raster_recall_vs_colour_cluster": 0.979134,
+      "raster_iou_vs_colour_cluster": 0.973641,
+      "nearest_legend_code_candidate": "S1k",
+      "nearest_legend_description_ru": "Нижний силур, карадокский ярус",
+      "runner_up_legend_code_candidate": "S1",
+      "runner_up_legend_description_ru": "Нижний силур",
+      "legend_colour_distance_lab": 1.66,
+      "runner_up_colour_distance_lab": 3.7,
+      "legend_colour_margin_lab": 2.04,
+      "legend_colour_confidence_heuristic": 0.218
+    },
+    {
+      "class_id": 19,
+      "class_hex": "#c5c26c",
+      "pixels": 132210,
+      "share_of_valid_data": 0.014458,
+      "polygons": 15,
+      "raster_precision_vs_colour_cluster": 0.991258,
+      "raster_recall_vs_colour_cluster": 0.969117,
+      "raster_iou_vs_colour_cluster": 0.960904,
+      "nearest_legend_code_candidate": "Cr2",
+      "nearest_legend_description_ru": "Верхний мел",
+      "runner_up_legend_code_candidate": "S3",
+      "runner_up_legend_description_ru": "Верхний силур",
+      "legend_colour_distance_lab": 10.5,
+      "runner_up_colour_distance_lab": 18.21,
+      "legend_colour_margin_lab": 7.71,
+      "legend_colour_confidence_heuristic": 0.501
+    },
+    {
+      "class_id": 20,
+      "class_hex": "#d2cf7b",
+      "pixels": 461299,
+      "share_of_valid_data": 0.050445,
+      "polygons": 6,
+      "raster_precision_vs_colour_cluster": 0.995882,
+      "raster_recall_vs_colour_cluster": 0.994099,
+      "raster_iou_vs_colour_cluster": 0.99003,
+      "nearest_legend_code_candidate": "Cr2",
+      "nearest_legend_description_ru": "Верхний мел",
+      "runner_up_legend_code_candidate": "N",
+      "runner_up_legend_description_ru": "Неогеновые отложения",
+      "legend_colour_distance_lab": 6.48,
+      "runner_up_colour_distance_lab": 14.13,
+      "legend_colour_margin_lab": 7.65,
+      "legend_colour_confidence_heuristic": 0.543
+    },
+    {
+      "class_id": 21,
+      "class_hex": "#ccd596",
+      "pixels": 213763,
+      "share_of_valid_data": 0.023376,
+      "polygons": 11,
+      "raster_precision_vs_colour_cluster": 0.995862,
+      "raster_recall_vs_colour_cluster": 0.995224,
+      "raster_iou_vs_colour_cluster": 0.991125,
+      "nearest_legend_code_candidate": "N",
+      "nearest_legend_description_ru": "Неогеновые отложения",
+      "runner_up_legend_code_candidate": "S2",
+      "runner_up_legend_description_ru": "Средний силур",
+      "legend_colour_distance_lab": 16.43,
+      "runner_up_colour_distance_lab": 17.89,
+      "legend_colour_margin_lab": 1.45,
+      "legend_colour_confidence_heuristic": 0.117
+    },
+    {
+      "class_id": 22,
+      "class_hex": "#50415e",
+      "pixels": 23772,
+      "share_of_valid_data": 0.0026,
+      "polygons": 9,
+      "raster_precision_vs_colour_cluster": 0.985967,
+      "raster_recall_vs_colour_cluster": 0.981238,
+      "raster_iou_vs_colour_cluster": 0.967723,
+      "nearest_legend_code_candidate": "intrusion_ultrabasic_caledonian",
+      "nearest_legend_description_ru": "Каледонские ультраосновные интрузии",
+      "runner_up_legend_code_candidate": "J1",
+      "runner_up_legend_description_ru": "Нижняя юра",
+      "legend_colour_distance_lab": 5.89,
+      "runner_up_colour_distance_lab": 18.6,
+      "legend_colour_margin_lab": 12.7,
+      "legend_colour_confidence_heuristic": 0.71
+    },
+    {
+      "class_id": 23,
+      "class_hex": "#ab4f7f",
+      "pixels": 58001,
+      "share_of_valid_data": 0.006343,
+      "polygons": 5,
+      "raster_precision_vs_colour_cluster": 0.989223,
+      "raster_recall_vs_colour_cluster": 0.989104,
+      "raster_iou_vs_colour_cluster": 0.978559,
+      "nearest_legend_code_candidate": "Cm",
+      "nearest_legend_description_ru": "Кембрийская система",
+      "runner_up_legend_code_candidate": "Ar",
+      "runner_up_legend_description_ru": "Архейские образования",
+      "legend_colour_distance_lab": 14.79,
+      "runner_up_colour_distance_lab": 24.42,
+      "legend_colour_margin_lab": 9.63,
+      "legend_colour_confidence_heuristic": 0.512
+    },
+    {
+      "class_id": 24,
+      "class_hex": "#da7586",
+      "pixels": 93331,
+      "share_of_valid_data": 0.010206,
+      "polygons": 8,
+      "raster_precision_vs_colour_cluster": 0.991522,
+      "raster_recall_vs_colour_cluster": 0.983639,
+      "raster_iou_vs_colour_cluster": 0.975435,
+      "nearest_legend_code_candidate": "Prz2",
+      "nearest_legend_description_ru": "Верхнепротерозойские образования",
+      "runner_up_legend_code_candidate": "Prz1",
+      "runner_up_legend_description_ru": "Нижнепротерозойские образования",
+      "legend_colour_distance_lab": 23.0,
+      "runner_up_colour_distance_lab": 26.19,
+      "legend_colour_margin_lab": 3.19,
+      "legend_colour_confidence_heuristic": 0.192
+    },
+    {
+      "class_id": 25,
+      "class_hex": "#da3438",
+      "pixels": 425155,
+      "share_of_valid_data": 0.046493,
+      "polygons": 23,
+      "raster_precision_vs_colour_cluster": 0.994574,
+      "raster_recall_vs_colour_cluster": 0.993685,
+      "raster_iou_vs_colour_cluster": 0.988326,
+      "nearest_legend_code_candidate": "granite_variscan_middle",
+      "nearest_legend_description_ru": "Средневарисские интрузии гранитов",
+      "runner_up_legend_code_candidate": "granite_variscan_late",
+      "runner_up_legend_description_ru": "Поздневарисские интрузии гранитов",
+      "legend_colour_distance_lab": 2.65,
+      "runner_up_colour_distance_lab": 4.0,
+      "legend_colour_margin_lab": 1.35,
+      "legend_colour_confidence_heuristic": 0.148
+    },
+    {
+      "class_id": 26,
+      "class_hex": "#a89995",
+      "pixels": 39964,
+      "share_of_valid_data": 0.00437,
+      "polygons": 13,
+      "raster_precision_vs_colour_cluster": 0.984108,
+      "raster_recall_vs_colour_cluster": 0.934366,
+      "raster_iou_vs_colour_cluster": 0.920477,
+      "nearest_legend_code_candidate": "C1v",
+      "nearest_legend_description_ru": "Нижний карбон, визейский ярус",
+      "runner_up_legend_code_candidate": "C1t",
+      "runner_up_legend_description_ru": "Нижний карбон, турнейский ярус",
+      "legend_colour_distance_lab": 12.18,
+      "runner_up_colour_distance_lab": 18.57,
+      "legend_colour_margin_lab": 6.39,
+      "legend_colour_confidence_heuristic": 0.428
+    },
+    {
+      "class_id": 27,
+      "class_hex": "#e0d9d1",
+      "pixels": 264214,
+      "share_of_valid_data": 0.028893,
+      "polygons": 8,
+      "raster_precision_vs_colour_cluster": 0.995317,
+      "raster_recall_vs_colour_cluster": 0.995803,
+      "raster_iou_vs_colour_cluster": 0.991158,
+      "nearest_legend_code_candidate": "al-Q2",
+      "nearest_legend_description_ru": "Современные четвертичные аллювиальные отложения",
+      "runner_up_legend_code_candidate": "Q",
+      "runner_up_legend_description_ru": "Четвертичные отложения, нерасчлененные",
+      "legend_colour_distance_lab": 17.38,
+      "runner_up_colour_distance_lab": 18.93,
+      "legend_colour_margin_lab": 1.54,
+      "legend_colour_confidence_heuristic": 0.12
+    },
+    {
+      "class_id": 28,
+      "class_hex": "#cbc1b1",
+      "pixels": 247203,
+      "share_of_valid_data": 0.027033,
+      "polygons": 36,
+      "raster_precision_vs_colour_cluster": 0.988119,
+      "raster_recall_vs_colour_cluster": 0.968912,
+      "raster_iou_vs_colour_cluster": 0.957754,
+      "nearest_legend_code_candidate": "al-Q2",
+      "nearest_legend_description_ru": "Современные четвертичные аллювиальные отложения",
+      "runner_up_legend_code_candidate": "al-Q",
+      "runner_up_legend_description_ru": "Древние четвертичные аллювиальные отложения",
+      "legend_colour_distance_lab": 11.23,
+      "runner_up_colour_distance_lab": 14.62,
+      "legend_colour_margin_lab": 3.39,
+      "legend_colour_confidence_heuristic": 0.275
+    },
+    {
+      "class_id": 29,
+      "class_hex": "#d5ccba",
+      "pixels": 1021186,
+      "share_of_valid_data": 0.111671,
+      "polygons": 29,
+      "raster_precision_vs_colour_cluster": 0.99552,
+      "raster_recall_vs_colour_cluster": 0.9934,
+      "raster_iou_vs_colour_cluster": 0.988979,
+      "nearest_legend_code_candidate": "al-Q2",
+      "nearest_legend_description_ru": "Современные четвертичные аллювиальные отложения",
+      "runner_up_legend_code_candidate": "al-Q",
+      "runner_up_legend_description_ru": "Древние четвертичные аллювиальные отложения",
+      "legend_colour_distance_lab": 6.51,
+      "runner_up_colour_distance_lab": 10.02,
+      "legend_colour_margin_lab": 3.51,
+      "legend_colour_confidence_heuristic": 0.313
+    }
+  ]
+}

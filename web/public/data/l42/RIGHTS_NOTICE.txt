@@ -1,0 +1,7 @@
+Research demo assets derived from the GeoKniga L-42 scan.
+
+Do not publish this raster or derived dataset publicly until the relevant
+rights have been cleared. Until then, keep the repository private and enable
+Vercel Deployment Protection for preview URLs; an unlisted URL alone is not
+access control. Do not use an unprotected production domain, or replace the
+sheet with material licensed for public redistribution.

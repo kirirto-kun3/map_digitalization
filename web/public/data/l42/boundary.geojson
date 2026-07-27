@@ -1,0 +1,54 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "pipeline_version": "accuracy-v4",
+    "map_id": "l42_karsakpay_1949",
+    "title": "L-42 (Karsakpay), Geological map of the USSR, 1949",
+    "source_page": "https://www.geokniga.org/maps/632",
+    "sheet": "L-42",
+    "scale": 1000000,
+    "crs": "EPSG:4326 (approximate sheet-corner transform)",
+    "georeferencing_note": "Approximate sheet-corner georeferencing from the Soviet/IMW L-42 nomenclature. It is suitable for a PoC, not survey-grade GIS. Add grid intersections as GCPs and warp in the correct historical CRS before production use.",
+    "classification_warning": "Colour-to-legend matches are heuristic and require expert review.",
+    "semantic_anchor_note": "legend_code_manual_anchor records local manually transcribed evidence; the automatic polygon boundary still requires review.",
+    "ocr_anchor_note": "legend_code_ocr_candidate values are strict-whitelist OCR candidates and require review.",
+    "rights_note": "GeoKniga states that the material is for familiarization only and that rights remain with authors or rightsholders. Keep this PoC internal until rights are cleared.",
+    "layer": "map_boundary"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "sheet": "L-42",
+        "georeferencing": "approximate"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              66.0,
+              44.0
+            ],
+            [
+              72.0,
+              44.0
+            ],
+            [
+              72.0,
+              48.0
+            ],
+            [
+              66.0,
+              48.0
+            ],
+            [
+              66.0,
+              44.0
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
