@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv*/
+
+# Source scans are research inputs with separate copyright terms.
+data/raw/
+
+# Derived rasters/vectors from restricted research inputs; keep local until
+# rights clearance. The pipeline recreates them deterministically.
+artifacts/
+
+# Disposable research downloads and rendered paper pages.
+tmp/

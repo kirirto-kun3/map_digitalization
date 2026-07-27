@@ -1,0 +1,5 @@
+# Exact versions used for the verified July 2026 proof run.
+numpy==2.4.4
+opencv-python-headless==4.10.0.84
+scikit-learn==1.8.0
+shapely==2.1.2

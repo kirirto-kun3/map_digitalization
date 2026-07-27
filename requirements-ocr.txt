@@ -1,0 +1,5 @@
+# Install in a separate Python 3.12 environment.
+rapidocr==3.9.1
+onnxruntime==1.27.0
+opencv-python==5.0.0.93
+numpy==2.5.1
