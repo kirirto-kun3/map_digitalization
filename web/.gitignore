@@ -1,0 +1,12 @@
+/node_modules
+/coverage
+/.next/
+/.vinext/
+/.wrangler/
+/out/
+/dist/
+/.vercel/
+.DS_Store
+npm-debug.log*
+.env*
+!.env.example
