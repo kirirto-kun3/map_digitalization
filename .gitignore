@@ -2,6 +2,21 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv*/
+.env*
+!.env.example
+.coverage
+coverage.xml
+htmlcov/
+*.log
+
+# Local tooling and editor state.
+.agents/
+.codex/
+.idea/
+.vscode/
+.vercel/
+.DS_Store
+Thumbs.db
 
 # Source scans are research inputs with separate copyright terms.
 data/raw/
