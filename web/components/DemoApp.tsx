@@ -25,6 +25,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ComparisonViewer } from "@/components/ComparisonViewer";
 import { JsonExplorer } from "@/components/JsonExplorer";
+import { UploadWorkflow } from "@/components/UploadWorkflow";
 import { evidenceKind, number, percent } from "@/lib/format";
 import type {
   MetricsPayload,
@@ -239,13 +240,13 @@ export function DemoApp() {
           </span>
         </a>
         <nav aria-label="Основная навигация">
-          <a href="#map">Визуализация</a>
+          <a href="#upload">Загрузить карту</a>
+          <a href="#map">Пример</a>
           <a href="#method">Метод</a>
           <a href="#data">JSON</a>
-          <a href="#next">Дальше</a>
         </nav>
-        <a className="header-action" href="#map">
-          Открыть демо
+        <a className="header-action" href="#upload">
+          Оцифровать карту
           <ArrowRight aria-hidden="true" size={15} />
         </a>
       </header>
@@ -264,17 +265,17 @@ export function DemoApp() {
                 становится <em>GIS‑данными</em>
               </h1>
               <p className="hero-lead">
-                Прототип преобразует советский геологический скан в
-                редактируемый векторный черновик: выделяет полигоны, распознаёт
-                индексы и сохраняет происхождение каждого решения.
+                На листе L‑42 проверен полный PoC: полигоны, OCR индексов и
+                provenance. Загрузка ниже запускает универсальный геометрический
+                baseline — без OCR и семантической классификации.
               </p>
               <div className="hero-actions">
-                <a className="button primary" href="#map">
-                  Открыть визуализацию
+                <a className="button primary" href="#upload">
+                  Загрузить свою карту
                   <ArrowDown aria-hidden="true" size={17} />
                 </a>
-                <a className="button ghost" href="#method">
-                  Как это работает
+                <a className="button ghost" href="#map">
+                  Посмотреть пример
                 </a>
               </div>
               <div className="hero-status">
@@ -326,10 +327,26 @@ export function DemoApp() {
           </div>
         </section>
 
+        <section className="upload-section section-shell" id="upload">
+          <div className="section-heading split-heading upload-heading">
+            <div>
+              <span className="section-index">01 · Попробовать</span>
+              <h2>Загрузите карту — получите векторный черновик</h2>
+            </div>
+            <p>
+              JPG или PNG обрабатывается на сервере: цветовые области становятся
+              полигонами. Результат можно сравнить со сканом и скачать как
+              SVG/JSON; GeoJSON появится при указании bbox. OCR и определение
+              геологических классов для произвольных загрузок пока не запускаются.
+            </p>
+          </div>
+          <UploadWorkflow />
+        </section>
+
         <section className="proof-section section-shell" id="result">
           <div className="section-heading split-heading">
             <div>
-              <span className="section-index">01 · Проверенный результат</span>
+              <span className="section-index">02 · Проверенный результат</span>
               <h2>Что действительно доказано</h2>
             </div>
             <p>
@@ -401,7 +418,7 @@ export function DemoApp() {
           <div className="section-shell">
             <div className="section-heading map-heading">
               <div>
-                <span className="section-index">02 · Интерактивное демо</span>
+                <span className="section-index">03 · Интерактивное демо</span>
                 <h2>Исходный скан и результат — слой к слою</h2>
               </div>
               <div className="map-heading-note">
@@ -420,12 +437,13 @@ export function DemoApp() {
         <section className="method-section section-shell" id="method">
           <div className="section-heading split-heading">
             <div>
-              <span className="section-index">03 · Pipeline</span>
-              <h2>Не одна модель, а управляемая цепочка</h2>
+              <span className="section-index">04 · Pipeline L‑42</span>
+              <h2>Полная цепочка проверенного листа</h2>
             </div>
             <p>
-              Каждый этап решает отдельную задачу и сохраняет provenance,
-              поэтому специалист видит, откуда появился код или граница.
+              На L‑42 каждый этап решает отдельную задачу и сохраняет provenance.
+              Универсальная загрузка сейчас использует сегментацию, границы и
+              векторизацию; OCR и семантика остаются следующим этапом.
             </p>
           </div>
 
@@ -455,8 +473,8 @@ export function DemoApp() {
           <div className="section-shell">
             <div className="section-heading split-heading light-heading">
               <div>
-                <span className="section-index">04 · Технологии</span>
-                <h2>Что используется внутри</h2>
+                <span className="section-index">05 · Технологии L‑42</span>
+                <h2>Что проверено на эталонном листе</h2>
               </div>
               <p>
                 Готовая SoDUCo mini‑U‑Net тестировалась, но не вошла в финальную
@@ -497,7 +515,7 @@ export function DemoApp() {
         <section className="data-section section-shell" id="data">
           <div className="section-heading split-heading">
             <div>
-              <span className="section-index">05 · Данные</span>
+              <span className="section-index">06 · Данные</span>
               <h2>Посмотрите, что лежит в JSON</h2>
             </div>
             <p>
@@ -526,7 +544,7 @@ export function DemoApp() {
         <section className="next-section" id="next">
           <div className="section-shell">
             <div className="next-intro">
-              <span className="section-index">06 · Следующий этап</span>
+              <span className="section-index">07 · Следующий этап</span>
               <h2>
                 Как перейти от одного PoC
                 <br />к production-системе
@@ -582,7 +600,7 @@ export function DemoApp() {
           </div>
           <div className="footer-status">
             <BadgeCheck aria-hidden="true" size={17} />
-            accuracy‑v4 · 38 automated tests
+            accuracy‑v4 · 53 automated tests
           </div>
           <a href="#top">
             Наверх

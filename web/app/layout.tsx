@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL;
 const deploymentHost =
   process.env.VERCEL_PROJECT_PRODUCTION_URL ??
   process.env.VERCEL_URL ??
   "localhost:3000";
-const deploymentProtocol = deploymentHost.startsWith("localhost")
-  ? "http"
-  : "https";
+const metadataBase = configuredUrl
+  ? new URL(configuredUrl)
+  : new URL(
+      `${deploymentHost.startsWith("localhost") ? "http" : "https"}://${deploymentHost}`,
+    );
 
 export const metadata: Metadata = {
-  metadataBase: new URL(`${deploymentProtocol}://${deploymentHost}`),
+  metadataBase,
   title: "Оцифровка советских геологических карт",
   description:
-    "Интерактивный PoC: 627 GIS-полигонов, OCR геологических индексов, JSON и честные метрики accuracy-v4.",
+    "Загрузите бумажную карту и получите автоматический векторный черновик, SVG/JSON и GeoJSON при указании координат.",
   applicationName: "Map Digitization",
   keywords: [
     "оцифровка карт",
@@ -28,7 +31,7 @@ export const metadata: Metadata = {
     locale: "ru_RU",
     title: "Бумажная карта становится GIS-данными",
     description:
-      "Рабочий прототип автоматической оцифровки советской геологической карты L-42.",
+      "Загрузка карт, автоматическая сегментация, векторный черновик и проверенный пример L-42.",
     images: [
       {
         url: "/og.png",
@@ -42,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Бумажная карта становится GIS-данными",
     description:
-      "Интерактивный PoC автоматической оцифровки советской геологической карты.",
+      "Загрузите карту и получите автоматический векторный черновик для проверки.",
     images: ["/og.png"],
   },
 };
