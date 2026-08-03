@@ -2,7 +2,21 @@
 
 ## Interactive web demo
 
-A Vercel-ready Russian-language report and interactive scan/result viewer is available in [`web/`](web/README.md). It includes the full proof-of-concept narrative, switchable visual overlays, polygon provenance, JSON inspection, verified metrics, limitations and the production roadmap.
+A Russian-language report and interactive scan/result viewer is available in [`web/`](web/README.md). It includes the full proof-of-concept narrative, switchable visual overlays, polygon provenance, JSON inspection, verified metrics, limitations and the production roadmap.
+
+The repository also includes a Dockerized upload service. A user can submit a JPEG or PNG map, follow an asynchronous job, compare the generated layers, and download SVG/JSON results. When an explicit WGS84 bounding box is supplied, the service additionally exports approximate bbox-based GeoJSON. Without that bbox it deliberately stays in image coordinates and never invents a CRS.
+
+## Upload service
+
+Run the complete frontend, API, durable SQLite queue and vectorization worker:
+
+```powershell
+docker compose up --build
+```
+
+Open <http://localhost:8080>. Uploaded files and results are stored in the `map_data` Docker volume and expire after the configured TTL. See [`docs/UPLOAD_SERVICE_RU.md`](docs/UPLOAD_SERVICE_RU.md) for the API contract, limits, coordinate model and server deployment checklist.
+
+The generic upload pipeline has two profiles. `balanced` keeps output lighter; `detail` retains smaller regions and more vertices. The measured improvement is fidelity to the pipeline's own segmentation raster, not expert geological accuracy.
 
 This repository turns a scanned Soviet geological map into editable, approximately georeferenced GIS vectors. The verified CPU pipeline combines colour segmentation, component-preserving marker-controlled watershed, strict multi-resolution OCR, and a sparse-anchor semantic style model. Every automatic semantic field keeps review-required provenance.
 
@@ -23,7 +37,7 @@ The proof was run on [L-42 (Karsakpay), Geological map of the USSR, 1949, 1:1,00
 - OCR-first/style-model-fallback hybrid: 85% top-1 and 95% top-3 on those 20 points;
 - nominal 95% Wilson interval for hybrid top-1: 63.96–94.76%; spatial dependence and reuse make it descriptive only, not cross-map accuracy;
 - 40.4185% of sheet area associated with a local manual or OCR anchor; this is workflow coverage, not semantic ground truth;
-- 38 automated tests pass.
+- 53 automated tests pass.
 
 The result demonstrates a strong GIS draft, not fully automatic expert geology. There is no polygon-complete ground truth, external-sheet blind test, surveyed georeferencing, or measured operator correction time. Twenty point labels from one sheet cannot validate all polygon boundaries or generalization.
 

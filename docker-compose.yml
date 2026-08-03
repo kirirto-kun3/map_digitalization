@@ -1,0 +1,58 @@
+name: map-digitalization
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ""
+        NEXT_PUBLIC_SITE_URL: "${MAP_PUBLIC_URL:-http://localhost:8080}"
+        NEXT_PUBLIC_MAX_UPLOAD_MB: "${MAP_MAX_UPLOAD_MB:-50}"
+    image: map-digitalization:local
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:${MAP_HTTP_PORT:-8080}:8000"
+    environment:
+      MAP_DATA_DIR: /data
+      MAP_STATIC_DIR: /app/static
+      MAP_MAX_UPLOAD_BYTES: "${MAP_MAX_UPLOAD_BYTES:-52428800}"
+      MAP_MAX_IMAGE_PIXELS: "${MAP_MAX_IMAGE_PIXELS:-50000000}"
+      MAP_JOB_TIMEOUT_SECONDS: "${MAP_JOB_TIMEOUT_SECONDS:-600}"
+      MAP_WORK_SIZE: "${MAP_WORK_SIZE:-2048}"
+      MAP_PROFILE: "${MAP_PROFILE:-detail}"
+      MAP_QUEUE_LIMIT: "${MAP_QUEUE_LIMIT:-4}"
+      MAP_JOB_TTL_SECONDS: "${MAP_JOB_TTL_SECONDS:-86400}"
+      MAP_ALLOWED_ORIGINS: "${MAP_ALLOWED_ORIGINS:-}"
+    volumes:
+      - map_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777,noexec,nosuid,nodev
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    cpus: "2.0"
+    mem_limit: 4g
+    stop_grace_period: 30s
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3).read()"
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  map_data:
