@@ -565,15 +565,6 @@ export function DemoApp() {
               </a>
             </div>
 
-            <div className="rights-notice">
-              <CircleAlert aria-hidden="true" size={19} />
-              <p>
-                <b>Перед публичным деплоем:</b> подтвердите право на публикацию
-                скана GeoKniga и производных данных. Без clearance храните код
-                в private-репозитории и включите Vercel Deployment Protection;
-                непубличная ссылка сама по себе не ограничивает доступ.
-              </p>
-            </div>
           </div>
         </section>
       </main>

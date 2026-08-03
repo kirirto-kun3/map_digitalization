@@ -1768,27 +1768,6 @@ a:focus-visible {
   padding: 11px 14px;
 }
 
-.rights-notice {
-  align-items: flex-start;
-  border: 1px dashed rgba(140, 93, 63, 0.35);
-  border-radius: var(--radius-sm);
-  color: #755648;
-  display: flex;
-  gap: 12px;
-  margin-top: 20px;
-  padding: 17px 19px;
-}
-
-.rights-notice svg {
-  flex: 0 0 auto;
-}
-
-.rights-notice p {
-  font-size: 10px;
-  line-height: 1.55;
-  margin: 0;
-}
-
 footer {
   background: #0f201a;
   color: var(--white);
