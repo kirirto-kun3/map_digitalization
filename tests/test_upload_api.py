@@ -178,7 +178,15 @@ def test_successful_upload_job_manifest_artifacts_and_static(tmp_path: Path) -> 
         assert geojson.headers["content-disposition"].startswith("inline")
         assert geojson.json()["type"] == "FeatureCollection"
         geojson_download = client.get(f'{result["artifacts"]["vectors_geojson"]}?download=1')
+        assert geojson_download.headers["content-type"].startswith("application/geo+json")
         assert geojson_download.headers["content-disposition"].startswith("attachment")
+        viewer = client.get(f'{result["artifacts"]["vectors_geojson"]}?view=1')
+        assert viewer.status_code == 200
+        assert viewer.headers["content-type"].startswith("text/html")
+        assert viewer.headers["content-security-policy"].startswith("default-src 'none'")
+        assert "GeoJSON готов к проверке" in viewer.text
+        assert "FeatureCollection" in viewer.text
+        assert '?download=1' in viewer.text
         package = client.get(result["artifacts"]["package_zip"])
         assert package.status_code == 200
         assert package.content.startswith(b"PK")

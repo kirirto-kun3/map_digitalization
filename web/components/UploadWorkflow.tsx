@@ -545,12 +545,17 @@ export function UploadWorkflow() {
   const artifacts = useMemo(() => {
     return Object.entries(job?.result?.artifacts ?? {})
       .filter((entry): entry is [string, string] => typeof entry[1] === "string")
-      .map(([key, url]) => ({
-        key,
-        label: ARTIFACT_LABELS[key] ?? key.replaceAll("_", " "),
-        downloadUrl: resolveUploadDownloadUrl(url),
-        openUrl: resolveUploadAssetUrl(url),
-      }))
+      .map(([key, url]) => {
+        const resolvedUrl = resolveUploadAssetUrl(url);
+        return {
+          key,
+          label: ARTIFACT_LABELS[key] ?? key.replaceAll("_", " "),
+          downloadUrl: resolveUploadDownloadUrl(url),
+          openUrl: key.toLowerCase().includes("geojson")
+            ? `${resolvedUrl}${resolvedUrl.includes("?") ? "&" : "?"}view=1`
+            : resolvedUrl,
+        };
+      })
       .sort(
         (left, right) =>
           (ARTIFACT_PRIORITY[left.key] ?? 99) -

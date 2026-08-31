@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import asyncio
+import html
+import json
 import logging
 import math
 import mimetypes
@@ -17,7 +19,7 @@ from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile, sta
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.gzip import GZipMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, UnidentifiedImageError
 
@@ -170,6 +172,78 @@ def _validate_image(path: Path, declared_type: str, max_pixels: int) -> str:
 def _safe_original_name(name: str | None) -> str:
     candidate = Path((name or "map").replace("\x00", "")).name.strip()
     return (candidate or "map")[:255]
+
+
+def _geojson_viewer(path: Path) -> HTMLResponse:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict):
+        raise ValueError("GeoJSON viewer requires an object")
+    features = payload.get("features")
+    if payload.get("type") != "FeatureCollection" or not isinstance(features, list):
+        raise ValueError("GeoJSON viewer requires a FeatureCollection")
+    metadata = payload.get("metadata")
+    if not isinstance(metadata, dict):
+        metadata = {}
+    crs = metadata.get("crs")
+    crs_label = crs if isinstance(crs, str) and crs else "не задана"
+    bbox = payload.get("bbox")
+    bbox_label = json.dumps(bbox, ensure_ascii=False) if isinstance(bbox, list) else "не указан"
+    first_feature = features[0] if features else {"message": "В слое нет объектов"}
+    preview = json.dumps(first_feature, ensure_ascii=False, indent=2)
+    if len(preview) > 14_000:
+        preview = f"{preview[:14_000]}\n… фрагмент сокращён …"
+    document = f"""<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проверка GeoJSON</title>
+  <style>
+    :root {{ color-scheme: light; font-family: Inter, system-ui, sans-serif; }}
+    body {{ background:#f5f1e5; color:#162a23; margin:0; padding:32px 18px; }}
+    main {{ margin:auto; max-width:980px; }}
+    .status {{ color:#6b5a19; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }}
+    h1 {{ font-family:Georgia,serif; font-size:clamp(32px,6vw,64px); font-weight:400; margin:10px 0 12px; }}
+    .lead {{ color:#51625b; font-size:16px; line-height:1.6; max-width:760px; }}
+    .facts {{ display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); margin:26px 0; }}
+    .fact, pre {{ background:#fffdf8; border:1px solid rgba(22,42,35,.15); border-radius:16px; }}
+    .fact {{ padding:16px; }}
+    .fact span {{ color:#6b7772; display:block; font-size:11px; margin-bottom:7px; text-transform:uppercase; }}
+    .fact strong {{ overflow-wrap:anywhere; }}
+    a {{ background:#162a23; border-radius:999px; color:white; display:inline-block; font-weight:800; padding:13px 18px; text-decoration:none; }}
+    h2 {{ font-family:Georgia,serif; font-size:28px; font-weight:400; margin-top:34px; }}
+    pre {{ font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; max-height:480px; overflow:auto; padding:18px; white-space:pre-wrap; }}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="status">Файл разобран успешно</div>
+    <h1>GeoJSON готов к проверке</h1>
+    <p class="lead">Это валидная коллекция объектов. Скачайте файл и откройте его в QGIS. Если CRS локальная пиксельная, слой ещё не имеет географической привязки.</p>
+    <div class="facts">
+      <div class="fact"><span>Тип</span><strong>FeatureCollection</strong></div>
+      <div class="fact"><span>Объекты</span><strong>{len(features)}</strong></div>
+      <div class="fact"><span>CRS</span><strong>{html.escape(crs_label)}</strong></div>
+      <div class="fact"><span>BBOX</span><strong>{html.escape(bbox_label)}</strong></div>
+    </div>
+    <a href="?download=1">Скачать GeoJSON для QGIS</a>
+    <h2>Первый объект</h2>
+    <pre>{html.escape(preview)}</pre>
+  </main>
+</body>
+</html>"""
+    return HTMLResponse(
+        document,
+        headers={
+            "Cache-Control": "no-store",
+            "Content-Security-Policy": (
+                "default-src 'none'; style-src 'unsafe-inline'; "
+                "base-uri 'none'; frame-ancestors 'self'"
+            ),
+            "Referrer-Policy": "no-referrer",
+            "X-Content-Type-Options": "nosniff",
+        },
+    )
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -387,8 +461,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @application.get("/api/jobs/{job_id}/artifacts/{artifact_name}")
     async def artifact(
-        job_id: str, artifact_name: str, download: bool = False
-    ) -> FileResponse:
+        job_id: str, artifact_name: str, download: bool = False, view: bool = False
+    ) -> Response:
         identifier = _job_id(job_id)
         record = store.get_job(identifier)
         if record is None:
@@ -403,6 +477,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         path = (output_root / filename).resolve()
         if path.parent != output_root or not path.is_file() or path.is_symlink():
             raise _error(404, "artifact_not_found", "Артефакт не найден.")
+        if view:
+            if artifact_name != "vectors_geojson":
+                raise _error(404, "artifact_not_found", "Просмотр для этого файла недоступен.")
+            return await asyncio.to_thread(_geojson_viewer, path)
         disposition = "attachment" if force_download or download else "inline"
         return FileResponse(
             path,
