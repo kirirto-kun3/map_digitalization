@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase,
   title: "Оцифровка советских геологических карт",
   description:
-    "Загрузите бумажную карту и получите автоматический векторный черновик, SVG/JSON и GeoJSON при указании координат.",
+    "Загрузите бумажную карту и получите автоматический векторный черновик, SVG и открываемый в QGIS GeoJSON — с bbox или в локальных пиксельных координатах.",
   applicationName: "Map Digitization",
   keywords: [
     "оцифровка карт",

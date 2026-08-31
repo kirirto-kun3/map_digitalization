@@ -2527,6 +2527,12 @@ footer a {
   justify-content: flex-end;
 }
 
+.upload-artifact-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
 .upload-downloads a {
   align-items: center;
   background: var(--forest);
@@ -2538,6 +2544,34 @@ footer a {
   gap: 7px;
   min-height: 42px;
   padding: 0 13px;
+}
+
+.upload-downloads a.upload-open-artifact {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--forest);
+}
+
+.upload-technical-files {
+  flex-basis: 100%;
+  margin-top: 8px;
+}
+
+.upload-technical-files summary {
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 800;
+  margin-left: auto;
+  width: fit-content;
+}
+
+.upload-technical-files[open] summary {
+  margin-bottom: 10px;
+}
+
+.upload-technical-files .upload-downloads {
+  justify-content: flex-end;
 }
 
 .upload-terminal-card {
@@ -3075,6 +3109,14 @@ footer a {
     justify-content: flex-start;
   }
 
+  .upload-technical-files summary {
+    margin-left: 0;
+  }
+
+  .upload-technical-files .upload-downloads {
+    justify-content: flex-start;
+  }
+
   .map-toolbar {
     align-items: stretch;
     flex-wrap: wrap;
@@ -3231,12 +3273,17 @@ footer a {
   }
 
   .upload-downloads,
-  .upload-downloads a {
+  .upload-downloads a,
+  .upload-artifact-actions {
     width: 100%;
   }
 
   .upload-downloads a {
     justify-content: center;
+  }
+
+  .upload-artifact-actions {
+    flex-direction: column;
   }
 
   .pipeline {

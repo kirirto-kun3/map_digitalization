@@ -336,7 +336,8 @@ export function DemoApp() {
             <p>
               JPG или PNG обрабатывается на сервере: цветовые области становятся
               полигонами. Результат можно сравнить со сканом и скачать как
-              SVG/JSON; GeoJSON появится при указании bbox. OCR и определение
+              SVG/GeoJSON. Без bbox слой использует локальные пиксельные
+              координаты, с bbox — приблизительные WGS84. OCR и определение
               геологических классов для произвольных загрузок пока не запускаются.
             </p>
           </div>
@@ -600,7 +601,7 @@ export function DemoApp() {
           </div>
           <div className="footer-status">
             <BadgeCheck aria-hidden="true" size={17} />
-            accuracy‑v4 · 53 automated tests
+            accuracy‑v4 · 55 automated tests
           </div>
           <a href="#top">
             Наверх

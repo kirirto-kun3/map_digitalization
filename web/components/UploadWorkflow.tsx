@@ -6,6 +6,7 @@ import {
   CircleAlert,
   Clock3,
   Download,
+  ExternalLink,
   FileImage,
   Gauge,
   LoaderCircle,
@@ -101,17 +102,39 @@ const ERROR_MESSAGES: Record<string, string> = {
 };
 
 const ARTIFACT_LABELS: Record<string, string> = {
-  package_zip: "Пакет результатов ZIP",
-  zip: "Пакет результатов ZIP",
-  vectors_geojson: "Векторы GeoJSON",
-  geojson: "Векторы GeoJSON",
-  vectors_json: "Векторы JSON",
+  package_zip: "Скачать ZIP-пакет (рекомендуется)",
+  zip: "Скачать ZIP-пакет (рекомендуется)",
+  vectors_geojson: "Скачать GeoJSON для QGIS",
+  geojson: "Скачать GeoJSON для QGIS",
+  vectors_json: "Технический JSON — не для QGIS",
   metrics_json: "Метрики JSON",
   metrics: "Метрики JSON",
   preview: "Предпросмотр JPG",
   clusters: "Цветовые кластеры PNG",
   overlay: "Наложение JPG",
   vectors_svg: "Векторы SVG",
+};
+
+const PRIMARY_ARTIFACT_KEYS = new Set([
+  "vectors_geojson",
+  "geojson",
+  "package_zip",
+  "zip",
+  "vectors_svg",
+]);
+
+const ARTIFACT_PRIORITY: Record<string, number> = {
+  vectors_geojson: 0,
+  geojson: 0,
+  package_zip: 1,
+  zip: 1,
+  vectors_svg: 2,
+  vectors_json: 10,
+  metrics_json: 11,
+  metrics: 11,
+  preview: 12,
+  clusters: 13,
+  overlay: 14,
 };
 
 interface BoundsFields {
@@ -525,14 +548,20 @@ export function UploadWorkflow() {
       .map(([key, url]) => ({
         key,
         label: ARTIFACT_LABELS[key] ?? key.replaceAll("_", " "),
-        url: resolveUploadDownloadUrl(url),
-      }));
+        downloadUrl: resolveUploadDownloadUrl(url),
+        openUrl: resolveUploadAssetUrl(url),
+      }))
+      .sort(
+        (left, right) =>
+          (ARTIFACT_PRIORITY[left.key] ?? 99) -
+          (ARTIFACT_PRIORITY[right.key] ?? 99),
+      );
   }, [job?.result?.artifacts]);
 
   const hasGeoJson = artifacts.some(
     (artifact) =>
       artifact.key.toLowerCase().includes("geojson") ||
-      artifact.url.toLowerCase().includes(".geojson"),
+      artifact.downloadUrl.toLowerCase().includes(".geojson"),
   );
 
   const jobError = job?.status === "failed" ? job.error : undefined;
@@ -562,6 +591,33 @@ export function UploadWorkflow() {
         !["none", "image", "image_coordinates", "not_georeferenced"].includes(
           summary.georeferencing_status.toLowerCase(),
         ));
+    const primaryArtifacts = artifacts.filter((artifact) =>
+      PRIMARY_ARTIFACT_KEYS.has(artifact.key),
+    );
+    const technicalArtifacts = artifacts.filter(
+      (artifact) => !PRIMARY_ARTIFACT_KEYS.has(artifact.key),
+    );
+
+    const artifactLinks = (items: typeof artifacts) =>
+      items.map((artifact) => (
+        <div className="upload-artifact-actions" key={artifact.key}>
+          {artifact.key.toLowerCase().includes("geojson") ? (
+            <a
+              className="upload-open-artifact"
+              href={artifact.openUrl}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <ExternalLink aria-hidden="true" size={16} />
+              Проверить GeoJSON
+            </a>
+          ) : null}
+          <a download href={artifact.downloadUrl}>
+            <Download aria-hidden="true" size={16} />
+            {artifact.label}
+          </a>
+        </div>
+      ));
 
     return (
       <div className="upload-workflow result-ready">
@@ -622,22 +678,27 @@ export function UploadWorkflow() {
             <strong>Файлы результата</strong>
             <span>
               {hasGeoJson
-                ? "Откройте GeoJSON в QGIS и проверьте границы вручную."
-                : "Скачайте SVG/JSON; GeoJSON появится при обработке с указанным bbox."}
+                ? georeferenced
+                  ? "GeoJSON готов для QGIS: координаты добавлены по указанному bbox."
+                  : "GeoJSON откроется в QGIS в локальных пиксельных координатах; географической привязки в нём пока нет."
+                : "Сервер не вернул GeoJSON; скачайте ZIP-пакет или повторите обработку."}
             </span>
           </div>
           <div className="upload-downloads">
-            {artifacts.length ? (
-              artifacts.map((artifact) => (
-                <a download href={artifact.url} key={artifact.key}>
-                  <Download aria-hidden="true" size={16} />
-                  {artifact.label}
-                </a>
-              ))
+            {primaryArtifacts.length ? (
+              artifactLinks(primaryArtifacts)
             ) : (
               <span>Сервер не вернул файлов для скачивания.</span>
             )}
           </div>
+          {technicalArtifacts.length ? (
+            <details className="upload-technical-files">
+              <summary>Технические и диагностические файлы</summary>
+              <div className="upload-downloads">
+                {artifactLinks(technicalArtifacts)}
+              </div>
+            </details>
+          ) : null}
         </div>
       </div>
     );
