@@ -4,7 +4,7 @@
 
 A Russian-language report and interactive scan/result viewer is available in [`web/`](web/README.md). It includes the full proof-of-concept narrative, switchable visual overlays, polygon provenance, JSON inspection, verified metrics, limitations and the production roadmap.
 
-The repository also includes a Dockerized upload service. A user can submit a JPEG or PNG map, follow an asynchronous job, compare the generated layers, and download SVG/JSON results. When an explicit WGS84 bounding box is supplied, the service additionally exports approximate bbox-based GeoJSON. Without that bbox it deliberately stays in image coordinates and never invents a CRS.
+The repository also includes a Dockerized upload service. A user can submit a JPEG or PNG map, follow an asynchronous job, compare the generated layers, and download SVG/JSON results. Every run exports a GIS-readable GeoJSON: when an explicit WGS84 bounding box is supplied it contains approximate bbox-based coordinates; otherwise it stays in a clearly marked, ungeoreferenced bottom-left pixel space and never invents a geographic CRS.
 
 ## Upload service
 
@@ -37,7 +37,7 @@ The proof was run on [L-42 (Karsakpay), Geological map of the USSR, 1949, 1:1,00
 - OCR-first/style-model-fallback hybrid: 85% top-1 and 95% top-3 on those 20 points;
 - nominal 95% Wilson interval for hybrid top-1: 63.96–94.76%; spatial dependence and reuse make it descriptive only, not cross-map accuracy;
 - 40.4185% of sheet area associated with a local manual or OCR anchor; this is workflow coverage, not semantic ground truth;
-- 53 automated tests pass.
+- 55 automated tests pass.
 
 The result demonstrates a strong GIS draft, not fully automatic expert geology. There is no polygon-complete ground truth, external-sheet blind test, surveyed georeferencing, or measured operator correction time. Twenty point labels from one sheet cannot validate all polygon boundaries or generalization.
 

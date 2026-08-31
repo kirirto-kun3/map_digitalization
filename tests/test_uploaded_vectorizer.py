@@ -27,6 +27,7 @@ STABLE_ARTIFACTS = {
     "overlay.jpg",
     "vectors.svg",
     "vectors.json",
+    "vectors.geojson",
 }
 
 
@@ -149,7 +150,6 @@ def test_cli_writes_image_space_result_and_progress_protocol(tmp_path: Path) -> 
     assert all(event["event"] == "progress" for event in events)
     assert not (output / "RUN_INCOMPLETE").exists()
     assert STABLE_ARTIFACTS | {"metrics.json"} == {path.name for path in output.iterdir()}
-    assert not (output / "vectors.geojson").exists()
 
     metrics = json.loads((output / "metrics.json").read_text(encoding="utf-8"))
     assert metrics["coordinate_space"] == "image_pixels_top_left"
@@ -159,7 +159,6 @@ def test_cli_writes_image_space_result_and_progress_protocol(tmp_path: Path) -> 
     assert metrics["working_image"]["aspect_ratio_preserved"] is True
     assert metrics["feature_count"] > 0
     assert 0.0 < metrics["coverage"] <= 1.0
-    assert "vectors.geojson" not in metrics["artifacts"]
     for name in STABLE_ARTIFACTS:
         assert metrics["artifacts"][name]["sha256"] == file_sha(output / name)
 
@@ -170,6 +169,22 @@ def test_cli_writes_image_space_result_and_progress_protocol(tmp_path: Path) -> 
     assert coordinate_space["crs"] is None
     for feature in vectors["features"]:
         min_x, min_y, max_x, max_y = shape(feature["geometry"]).bounds
+        assert 0 <= min_x <= max_x <= 255
+        assert 0 <= min_y <= max_y <= 153
+
+    geojson = json.loads((output / "vectors.geojson").read_text(encoding="utf-8"))
+    assert geojson["type"] == "FeatureCollection"
+    assert geojson["bbox"] == [0.0, 0.0, 255.0, 153.0]
+    assert geojson["crs"]["type"] == "name"
+    assert geojson["crs"]["properties"]["name"].startswith('LOCAL_CS["Image pixels"')
+    assert geojson["metadata"]["crs"] == geojson["crs"]["properties"]["name"]
+    assert geojson["metadata"]["coordinate_space"] == "image_pixels_bottom_left"
+    assert geojson["metadata"]["georeferencing"] == "not_georeferenced"
+    assert len(geojson["features"]) == metrics["feature_count"]
+    for feature in geojson["features"]:
+        geometry = shape(feature["geometry"])
+        assert geometry.is_valid
+        min_x, min_y, max_x, max_y = geometry.bounds
         assert 0 <= min_x <= max_x <= 255
         assert 0 <= min_y <= max_y <= 153
     svg = (output / "vectors.svg").read_text(encoding="utf-8")
@@ -193,7 +208,7 @@ def test_cli_leaves_failure_sentinel_and_no_metrics_for_bad_input(tmp_path: Path
     assert not (output / "metrics.json").exists()
 
 
-def test_cli_exports_geojson_only_for_explicit_bbox_and_is_deterministic(tmp_path: Path) -> None:
+def test_cli_exports_wgs84_geojson_for_explicit_bbox_and_is_deterministic(tmp_path: Path) -> None:
     source = tmp_path / "map.png"
     make_synthetic_map(source)
     first = tmp_path / "first"

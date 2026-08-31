@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Generic, review-first vectorization for user-uploaded coloured maps.
 
-Unlike the map-specific research pipeline, this command never invents a CRS.
-Its primary vectors use top-left-origin image pixels.  A WGS84 GeoJSON is
-created only when the caller explicitly supplies a bounding box.
+Unlike the map-specific research pipeline, this command never invents a geographic CRS.
+Its primary vectors use top-left-origin image pixels.  Every run also creates
+a GIS-readable GeoJSON: WGS84 when the caller supplies a bounding box, or an
+explicitly ungeoreferenced bottom-left pixel layer otherwise.
 """
 
 from __future__ import annotations
@@ -35,7 +36,14 @@ except ImportError:  # Direct execution: python src/vectorize_uploaded_map.py
     from vectorize_geological_map import classify_colours, label_boundaries
 
 
-PIPELINE_VERSION = "generic-image-space-v1"
+PIPELINE_VERSION = "generic-image-space-v2"
+LOCAL_IMAGE_CRS_WKT = (
+    'LOCAL_CS["Image pixels",'
+    'LOCAL_DATUM["Image datum",32767],'
+    'UNIT["pixel",1],'
+    'AXIS["x",EAST],'
+    'AXIS["y",NORTH]]'
+)
 PROFILE_BASELINES = {
     "balanced": {"min_area": 168.0, "simplify": 1.2},
     "detail": {"min_area": 100.0, "simplify": 0.9},
@@ -317,6 +325,53 @@ def image_collection(features: list[dict[str, Any]], classes: list[dict[str, Any
     }
 
 
+def image_space_geojson_collection(
+    features: list[dict[str, Any]], width: int, height: int
+) -> dict[str, Any]:
+    """Return a QGIS/GDAL-readable FeatureCollection in local pixel space.
+
+    The pipeline's canonical JSON keeps the image-native top-left origin.  GIS
+    canvases conventionally use a bottom-left origin, so this export flips Y
+    and declares a local engineering pixel CRS.  This makes the layer editable
+    in QGIS without pretending that pixel coordinates are geographic.
+    """
+
+    def to_bottom_left(x: Any, y: Any, z: Any = None) -> tuple[Any, Any]:
+        x_values = np.asarray(x, dtype=float)
+        y_values = np.asarray(y, dtype=float)
+        return x_values, (height - 1) - y_values
+
+    exported = []
+    for feature in features:
+        geometry = transform(to_bottom_left, shape(feature["geometry"]))
+        if isinstance(geometry, Polygon):
+            geometry = orient(geometry, sign=1.0)
+        elif isinstance(geometry, MultiPolygon):
+            geometry = MultiPolygon([orient(part, sign=1.0) for part in geometry.geoms])
+        exported.append({**feature, "geometry": mapping(geometry)})
+    return {
+        "type": "FeatureCollection",
+        # RFC 7946 assumes WGS84 when `crs` is absent.  QGIS/GDAL still support
+        # this legacy named-CRS member, which prevents an ungeoreferenced pixel
+        # layer from being silently and incorrectly labelled EPSG:4326.
+        "crs": {"type": "name", "properties": {"name": LOCAL_IMAGE_CRS_WKT}},
+        "bbox": [0.0, 0.0, float(max(width - 1, 0)), float(max(height - 1, 0))],
+        "metadata": {
+            "crs": LOCAL_IMAGE_CRS_WKT,
+            "geojson_crs_encoding": "legacy_named_crs_for_desktop_gis_interoperability",
+            "coordinate_space": "image_pixels_bottom_left",
+            "source_image_width": width,
+            "source_image_height": height,
+            "georeferencing": "not_georeferenced",
+            "warning": (
+                "The layer opens in GIS software but has no geographic placement. "
+                "Supply a WGS84 bbox or georeference it with control points before map overlay."
+            ),
+        },
+        "features": exported,
+    }
+
+
 def wgs84_collection(
     features: list[dict[str, Any]], width: int, height: int, bbox: tuple[float, float, float, float]
 ) -> dict[str, Any]:
@@ -444,8 +499,12 @@ def main() -> int:
     image_payload = image_collection(features, classes, width, height)
     write_json(output / "vectors.json", image_payload)
     (output / "vectors.svg").write_text(svg_document(features, width, height), encoding="utf-8")
-    if bbox is not None:
-        write_json(output / "vectors.geojson", wgs84_collection(features, width, height, bbox))
+    geojson_payload = (
+        wgs84_collection(features, width, height, bbox)
+        if bbox is not None
+        else image_space_geojson_collection(features, width, height)
+    )
+    write_json(output / "vectors.geojson", geojson_payload)
 
     emit_progress("finalizing", 95)
     artifact_names = [name for name in OUTPUT_MEDIA_TYPES if name != "metrics.json" and (output / name).is_file()]
@@ -462,6 +521,9 @@ def main() -> int:
             "aspect_ratio_preserved": True,
         },
         "coordinate_space": "wgs84_bbox_and_image_pixels" if bbox else "image_pixels_top_left",
+        "geojson_coordinate_space": (
+            "OGC:CRS84" if bbox else "image_pixels_bottom_left_ungeoreferenced"
+        ),
         "bbox_wgs84": list(bbox) if bbox else None,
         "georeferencing": (
             {

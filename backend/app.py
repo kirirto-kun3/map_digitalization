@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import math
+import mimetypes
 import shutil
 import time
 import uuid
@@ -15,6 +16,7 @@ from typing import Any, AsyncIterator
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, UnidentifiedImageError
@@ -25,6 +27,10 @@ from .store import JobRecord, JobStore
 
 
 LOGGER = logging.getLogger(__name__)
+# Debian's default MIME database does not consistently include GeoJSON.  The
+# frontend ships static .geojson examples, so register the precise media type
+# before StaticFiles resolves them (especially important with nosniff enabled).
+mimetypes.add_type("application/geo+json", ".geojson")
 UPLOAD_CONTENT_TYPES = {"image/jpeg", "image/png", "application/octet-stream", ""}
 CHUNK_SIZE = 1024 * 1024
 MULTIPART_OVERHEAD_BYTES = 1024 * 1024
@@ -194,6 +200,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.state.settings = current_settings
     application.state.job_store = store
     application.state.job_manager = manager
+
+    # GeoJSON is highly compressible and uploaded-map layers commonly span
+    # several megabytes.  Compress JSON/SVG/static text while Starlette keeps
+    # already-compressed images and ZIP artifacts excluded by default.
+    application.add_middleware(GZipMiddleware, minimum_size=1024, compresslevel=5)
 
     if current_settings.allowed_origins:
         application.add_middleware(

@@ -47,8 +47,11 @@ print(json.dumps({"event":"progress","stage":"vectorizing","progress":62}), flus
 source.save(output / "overlay.jpg", quality=90)
 (output / "vectors.svg").write_text("<svg xmlns='http://www.w3.org/2000/svg'></svg>", encoding="utf-8")
 (output / "vectors.json").write_text(json.dumps({"type":"ImageSpaceFeatureCollection","features":[]}), encoding="utf-8")
-if args.bbox_wgs84:
-    (output / "vectors.geojson").write_text(json.dumps({"type":"FeatureCollection","features":[]}), encoding="utf-8")
+(output / "vectors.geojson").write_text(json.dumps({
+    "type":"FeatureCollection",
+    "metadata": {"crs": "OGC:CRS84" if args.bbox_wgs84 else None},
+    "features":[]
+}), encoding="utf-8")
 status = "user_supplied_axis_aligned_bbox" if args.bbox_wgs84 else "not_georeferenced"
 (output / "metrics.json").write_text(json.dumps({
     "feature_count": 17,
@@ -169,6 +172,13 @@ def test_successful_upload_job_manifest_artifacts_and_static(tmp_path: Path) -> 
         vector = client.get(result["artifacts"]["vectors_svg"])
         assert vector.status_code == 200
         assert vector.headers["content-disposition"].startswith("attachment")
+        geojson = client.get(result["artifacts"]["vectors_geojson"])
+        assert geojson.status_code == 200
+        assert geojson.headers["content-type"].startswith("application/geo+json")
+        assert geojson.headers["content-disposition"].startswith("inline")
+        assert geojson.json()["type"] == "FeatureCollection"
+        geojson_download = client.get(f'{result["artifacts"]["vectors_geojson"]}?download=1')
+        assert geojson_download.headers["content-disposition"].startswith("attachment")
         package = client.get(result["artifacts"]["package_zip"])
         assert package.status_code == 200
         assert package.content.startswith(b"PK")
@@ -186,6 +196,47 @@ def test_successful_upload_job_manifest_artifacts_and_static(tmp_path: Path) -> 
         assert static.status_code == 200
         assert "Map demo" in static.text
         assert "no-store" not in static.headers.get("cache-control", "")
+
+
+def test_successful_job_without_bbox_still_returns_gis_readable_geojson(tmp_path: Path) -> None:
+    app = create_app(make_settings(tmp_path))
+    with TestClient(app) as client:
+        created = client.post(
+            "/api/jobs",
+            files={"file": ("map.png", image_bytes(image_format="PNG"), "image/png")},
+        )
+        assert created.status_code == 202
+        completed = wait_for_terminal(client, created.json()["id"])
+        assert completed["status"] == "succeeded"
+        result = completed["result"]
+        assert result["summary"]["georeferencing_status"] == "not_georeferenced"
+        assert result["summary"]["coordinate_system"] == "Координаты изображения (пиксели)"
+        response = client.get(result["artifacts"]["vectors_geojson"])
+        assert response.status_code == 200
+        assert response.json() == {
+            "type": "FeatureCollection",
+            "metadata": {"crs": None},
+            "features": [],
+        }
+
+
+def test_static_geojson_uses_geojson_media_type_and_remains_parseable(tmp_path: Path) -> None:
+    settings = make_settings(tmp_path)
+    payload = {
+        "type": "FeatureCollection",
+        "metadata": {"compression_probe": "x" * 2048},
+        "features": [],
+    }
+    (settings.static_dir / "sample.geojson").write_text(
+        json.dumps(payload), encoding="utf-8"
+    )
+    app = create_app(settings)
+    with TestClient(app) as client:
+        response = client.get("/sample.geojson")
+        assert response.status_code == 200
+        assert response.headers["content-type"].startswith("application/geo+json")
+        assert response.headers["content-encoding"] == "gzip"
+        assert response.json() == payload
 
 
 def test_declared_oversize_body_is_rejected_before_multipart_parsing(tmp_path: Path) -> None:

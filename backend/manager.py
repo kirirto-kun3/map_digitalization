@@ -28,9 +28,10 @@ REQUIRED_OUTPUTS = (
     "overlay.jpg",
     "vectors.svg",
     "vectors.json",
+    "vectors.geojson",
     "metrics.json",
 )
-OPTIONAL_OUTPUTS = ("vectors.geojson",)
+OPTIONAL_OUTPUTS: tuple[str, ...] = ()
 ARCHIVE_NAME = "result.zip"
 
 PUBLIC_ARTIFACTS: dict[str, tuple[str, str, bool]] = {
@@ -38,9 +39,9 @@ PUBLIC_ARTIFACTS: dict[str, tuple[str, str, bool]] = {
     "clusters": ("clusters.png", "image/png", False),
     "overlay": ("overlay.jpg", "image/jpeg", False),
     "vectors_svg": ("vectors.svg", "image/svg+xml", True),
-    "vectors_json": ("vectors.json", "application/json", True),
-    "metrics_json": ("metrics.json", "application/json", True),
-    "vectors_geojson": ("vectors.geojson", "application/geo+json", True),
+    "vectors_json": ("vectors.json", "application/json", False),
+    "metrics_json": ("metrics.json", "application/json", False),
+    "vectors_geojson": ("vectors.geojson", "application/geo+json", False),
     "package_zip": (ARCHIVE_NAME, "application/zip", True),
 }
 
@@ -417,8 +418,15 @@ class JobManager:
         metrics_path = output_dir / "metrics.json"
         metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
         vectors = json.loads((output_dir / "vectors.json").read_text(encoding="utf-8"))
+        geojson = json.loads((output_dir / "vectors.geojson").read_text(encoding="utf-8"))
         if not isinstance(metrics, dict) or not isinstance(vectors, dict):
             raise ValueError("JSON outputs must be objects")
+        if (
+            not isinstance(geojson, dict)
+            or geojson.get("type") != "FeatureCollection"
+            or not isinstance(geojson.get("features"), list)
+        ):
+            raise ValueError("GeoJSON output must be a FeatureCollection")
 
         archive_path = output_dir / ARCHIVE_NAME
         archive_temp = output_dir / f"{ARCHIVE_NAME}.tmp"
